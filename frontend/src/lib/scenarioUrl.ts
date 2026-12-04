@@ -10,18 +10,14 @@
 import { BASEMAPS } from '@/config/defaults'
 import type { BasemapId, MapOptions, NumericField, ProjectionId, SimFlag } from '@/types'
 
-export type ScenarioInputField = Exclude<NumericField, 'warheadsPerSilo'>
-
 export interface ScenarioState {
   baseId: string | null
-  inputs: Record<ScenarioInputField, string>
-  /** null = use the base's default. */
-  warheadsOverride: string | null
+  inputs: Record<NumericField, string>
   flags: Record<SimFlag, boolean>
   map: MapOptions
 }
 
-const INPUT_KEYS: Record<ScenarioInputField, string> = {
+const INPUT_KEYS: Record<NumericField, string> = {
   cepM: 'cep',
   lethalRadiusM: 'lr',
   missilesPerVolley: 'n',
@@ -51,7 +47,6 @@ export function scenarioToSearch(state: ScenarioState, defaults: ScenarioState):
     const value = state.inputs[field].trim()
     if (value !== defaults.inputs[field]) q.set(key, value)
   }
-  if (state.warheadsOverride !== null) q.set('wps', state.warheadsOverride.trim())
   for (const [flag, key] of entries(FLAG_KEYS)) {
     if (state.flags[flag] !== defaults.flags[flag]) q.set(key, state.flags[flag] ? '1' : '0')
   }
@@ -100,7 +95,6 @@ export function scenarioFromSearch(search: string, defaults: ScenarioState): Sce
   return {
     baseId: base !== null && BASE_ID.test(base) ? base : defaults.baseId,
     inputs,
-    warheadsOverride: text('wps') ?? defaults.warheadsOverride,
     flags,
     map,
   }

@@ -81,15 +81,10 @@ export function ResultsPanel({
           {view === 'model' ? (
             <ModelTab sim={sim} />
           ) : mode === 'single' ? (
-            <ResultsCard
-              simulation={simulation}
-              base={sim.summary}
-              warheadsPerSilo={sim.values.warheadsPerSilo}
-            />
+            <ResultsCard simulation={simulation} base={sim.summary} />
           ) : (
             <MonteCarloCard
               batch={batch}
-              warheadsPerSilo={sim.values.warheadsPerSilo}
               baseName={sim.summary?.name ?? ''}
               baseId={sim.summary?.id ?? 'run'}
               onRunMore={onRunMore}
@@ -114,14 +109,12 @@ function ModelTab({ sim }: { sim: SimulatorParamsApi }) {
     volleys,
     deliveryReliability: rDel,
     warheadReliability: rWh,
-    warheadsPerSilo,
   } = sim.values
   const { reprogram, attackerKnowsKills } = sim.state.flags
 
   const rows: [label: string, value: string][] = [
     ['Target base', base?.name ?? DASH],
     ['Silo count', base ? base.siloCount.toLocaleString() : DASH],
-    ['Warheads per silo', warheadsPerSilo?.toString() ?? DASH],
     ['CEP', withUnit(cepM, 'm')],
     ['Lethal radius', withUnit(lethalRadiusM, 'm')],
     ['Missiles per volley', missilesPerVolley?.toLocaleString() ?? DASH],

@@ -29,14 +29,12 @@ const convConfig = {
 
 export function MonteCarloCard({
   batch,
-  warheadsPerSilo,
   baseName,
   baseId,
   onRunMore,
 }: {
   batch: BatchApi
   /** Current value: it only scales the result, so a change shouldn't need a rerun. */
-  warheadsPerSilo: number | undefined
   baseName: string
   baseId: string
   /** Rerun with more trials (sets the trial count, then runs). */
@@ -99,7 +97,6 @@ export function MonteCarloCard({
 
   const final = result.survivorsByVolley[result.survivorsByVolley.length - 1]
   const prediction = reductionistPrediction(params, siloCount)
-  const wps = warheadsPerSilo ?? params.warheadsPerSilo
   if (!final) return null
 
   return (
@@ -133,20 +130,6 @@ export function MonteCarloCard({
             <Hint label="About the confidence interval">
               SD is the spread between trials; the CI is how far the mean could move
             </Hint>
-          </p>
-        </Card>
-        <Card size="sm" className="col-span-2 gap-0.5 px-3">
-          <div className="flex items-center gap-1">
-            <p className="label-muted">Mean surviving warheads</p>
-            <Hint label="About mean surviving warheads">
-              Mean surviving silos × {wps} warheads per silo
-            </Hint>
-          </div>
-          <p className="text-lg font-bold tabular-nums">
-            {(final.mean * wps).toFixed(1)}{' '}
-            <span className="text-sm font-medium text-muted-foreground">
-              ± {(final.sd * wps).toFixed(1)} SD
-            </span>
           </p>
         </Card>
       </div>
@@ -307,7 +290,6 @@ export function MonteCarloCard({
       result,
       baseName,
       seed: params.seed,
-      warheadsPerSilo: wps,
       prediction,
       scenario: {
         cep_m: params.cepM,

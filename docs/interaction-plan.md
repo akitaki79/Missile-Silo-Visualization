@@ -7,7 +7,7 @@ the UI: every journey below should still work, and every control should obey its
 
 | Where | What | Changes the outcome? |
 | --- | --- | --- |
-| Left panel: **Target, Missile, Attack** | The scenario: silo field, warheads per silo, presets, CEP, lethal radius, reliabilities, missiles per volley, volleys, damage assessment, reprogramming | Yes (except warheads per silo, which only scales results) |
+| Left panel: **Target, Missile, Attack** | The scenario: silo field, presets, CEP, lethal radius, reliabilities, missiles per volley, volleys, damage assessment, reprogramming | Yes |
 | Left panel: **Run settings** (collapsed) | How it's run: random seed, Monte Carlo trials | Seed yes; trials only sizes the batch |
 | Map: **Map layers** button | Basemap, projection, impacts, rings, labels, greyscale | No |
 | Right panel: **Results** tabs | Single run, Monte Carlo, Model (assumptions, formulas, data sources) | No |
@@ -39,8 +39,7 @@ seen: validation errors, the invalid-fields and stale-run banners.
 7. **Monte Carlo.** Run trials switches to the Monte Carlo tab, which shows progress and Cancel
    (focus returns to the trials button). When finished: a toast (with **View results** only
    if the result isn't already on screen), and the button reads "N trials up to date"
-   (inactive) until a parameter, the seed or the trial count changes. Warheads per silo
-   rescales the shown result without a rerun.
+   (inactive) until a parameter, the seed or the trial count changes.
 8. **Map.** Zoom in/out inactive at the zoom limits; Reset north active only when rotated or
    tilted; Fit to base active only after the view moves or the map resizes.
 9. **Share / reload.** The URL holds every non-default value; the link button copies it. Reload

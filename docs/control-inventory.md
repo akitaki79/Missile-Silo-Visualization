@@ -25,7 +25,6 @@ Simulation values that are rarely changed, grouped by what they do, plus the res
 | --- | --- |
 | Reliability | Delivery, Warhead |
 | Attacker capabilities | Attacker knows which silos were destroyed; Reprogram detected boost failures |
-| Target data | Warheads per silo |
 | Randomness and sampling | Random seed; Monte Carlo trials |
 | Reset | Restore simulation defaults (inactive at defaults; Undo in toast) |
 

@@ -34,8 +34,6 @@ export interface Base {
   /** Plain-text citation. */
   source: string
   sources?: SourceLink[]
-  /** Optional; falls back to a per-country default (config/defaults.ts). */
-  warheadsPerSilo?: number
   silos: Silo[]
 }
 
@@ -51,7 +49,6 @@ export type NumericField =
   | 'deliveryReliability'
   | 'warheadReliability'
   | 'seed'
-  | 'warheadsPerSilo'
   | 'trials'
 
 export type NumericInputs = Record<NumericField, string>
@@ -61,12 +58,10 @@ export type SimFlag = 'attackerKnowsKills' | 'reprogram'
 
 /**
  * Fully parsed and validated parameters. The engine reads the SimParams part;
- * warheadsPerSilo only scales reported results and trials only sizes batch runs,
- * so changing either never invalidates a run in progress.
+ * trials only sizes batch runs, so changing it never invalidates a run in progress.
  */
 export interface SimulatorParams extends SimParams {
   baseId: string
-  warheadsPerSilo: number
   trials: number
 }
 

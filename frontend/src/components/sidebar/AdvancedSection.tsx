@@ -5,7 +5,7 @@ import { LEFT_SECTIONS } from '@/components/sections'
 import { UnitInput } from '@/components/UnitInput'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
-import { defaultWarheadsPerSilo, type SimulatorParamsApi } from '@/hooks/useSimulatorParams'
+import type { SimulatorParamsApi } from '@/hooks/useSimulatorParams'
 import type { NumericField, SimFlag } from '@/types'
 
 /** Simulation values people rarely change. Everything here has a sensible default. */
@@ -14,7 +14,6 @@ const ADVANCED_FIELDS: readonly (NumericField | SimFlag)[] = [
   'warheadReliability',
   'attackerKnowsKills',
   'reprogram',
-  'warheadsPerSilo',
 ]
 
 const FLAGS: { flag: SimFlag; label: string; hint: string }[] = [
@@ -45,7 +44,7 @@ export function AdvancedSection({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
-  const { inputs, errors, state, actions, summary } = sim
+  const { inputs, errors, state, actions } = sim
   const hasError = ADVANCED_FIELDS.some((f) => f in errors)
   const open = userOpen || hasError
   const hiddenChanges = sim.changed.filter((f) => ADVANCED_FIELDS.includes(f)).length
@@ -98,19 +97,6 @@ export function AdvancedSection({
             </div>
           </div>
         ))}
-      </SubGroup>
-
-      <SubGroup title="Target data">
-        <div className="grid grid-cols-2 items-start gap-3">
-          <UnitInput
-            label="Warheads per silo"
-            inputMode="numeric"
-            value={inputs.warheadsPerSilo}
-            onChange={(v) => edit('warheadsPerSilo', v)}
-            error={errors.warheadsPerSilo}
-            hint={`Warheads on the missile in each silo. Surviving warheads = surviving silos × this. This silo field's data says ${defaultWarheadsPerSilo(summary)}`}
-          />
-        </div>
       </SubGroup>
 
       <RestoreDefaults sim={sim} />

@@ -1,6 +1,5 @@
 import { ChartColumn, FileDown } from 'lucide-react'
 import { AnimatedNumber } from '@/components/AnimatedNumber'
-import { Hint } from '@/components/Hint'
 import { SurvivorChart, type SurvivorPoint } from '@/components/results/SurvivorChart'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -19,11 +18,10 @@ import type { BaseSummary } from '@/types'
 interface ResultsCardProps {
   simulation: SimulationApi
   base: BaseSummary | undefined
-  warheadsPerSilo: number | undefined
 }
 
 /** Single animated run: stat tiles, per-volley table, survivors chart, export. */
-export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardProps) {
+export function ResultsCard({ simulation, base }: ResultsCardProps) {
   const { sim, shown, prediction } = simulation
   const last = shown[shown.length - 1]
 
@@ -37,7 +35,6 @@ export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardPr
   }
 
   const total = sim.silos.length
-  const wps = warheadsPerSilo ?? 1
   const chartData: SurvivorPoint[] = (prediction ?? []).map((p, v) => ({
     volley: v,
     prediction: p,
@@ -45,7 +42,7 @@ export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardPr
     conditional: v === 0 ? total : shown[v - 1]?.expectedSurvivors,
   }))
 
-  const exportInput = { sim, volleys: shown.length, base, warheadsPerSilo: wps, prediction }
+  const exportInput = { sim, volleys: shown.length, base, prediction }
   const stem = `${base?.id ?? 'run'}-seed${sim.params.seed}-v${shown.length}`
 
   return (
@@ -59,15 +56,6 @@ export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardPr
         <Stat label="Surviving" value={last.surviving} format={fmtInt} />
         <Stat label="% surviving" value={last.pctSurviving} format={fmtPct} />
       </div>
-      <Card size="sm" className="gap-0.5 px-3">
-        <div className="flex items-center gap-1">
-          <p className="label-muted">Surviving warheads</p>
-          <Hint label="About surviving warheads">Surviving silos × {wps} warheads per silo</Hint>
-        </div>
-        <p className="text-lg font-bold tabular-nums">
-          <AnimatedNumber value={last.surviving * wps} format={fmtInt} />
-        </p>
-      </Card>
 
       <div className="overflow-x-auto rounded-lg border">
         <Table className="text-xs tabular-nums">

@@ -10,12 +10,11 @@ interface ExportInput {
   /** Volleys whose results have been revealed. */
   volleys: number
   base: BaseSummary | undefined
-  warheadsPerSilo: number
   prediction: number[] | null
 }
 
 /** Per-volley results table. */
-export function resultsToCsv({ sim, volleys, warheadsPerSilo, prediction }: ExportInput): string {
+export function resultsToCsv({ sim, volleys, prediction }: ExportInput): string {
   const header = [
     'volley',
     'warheads_allocated',
@@ -26,7 +25,6 @@ export function resultsToCsv({ sim, volleys, warheadsPerSilo, prediction }: Expo
     'cumulative_destroyed',
     'surviving_silos',
     'pct_surviving',
-    'surviving_warheads',
     'expected_survivors_conditional',
     'reductionist_prediction',
   ]
@@ -42,7 +40,6 @@ export function resultsToCsv({ sim, volleys, warheadsPerSilo, prediction }: Expo
       v.cumulativeDestroyed,
       v.surviving,
       v.pctSurviving.toFixed(2),
-      v.surviving * warheadsPerSilo,
       v.expectedSurvivors.toFixed(3),
       prediction?.[v.volley]?.toFixed(3) ?? '',
     ])
@@ -50,13 +47,7 @@ export function resultsToCsv({ sim, volleys, warheadsPerSilo, prediction }: Expo
 }
 
 /** Everything needed to reproduce and audit the run. */
-export function resultsToJson({
-  sim,
-  volleys,
-  base,
-  warheadsPerSilo,
-  prediction,
-}: ExportInput): string {
+export function resultsToJson({ sim, volleys, base, prediction }: ExportInput): string {
   const shown = sim.volleys.slice(0, volleys)
   const destroyedIn = sim.silos.map(() => null as number | null)
   for (const v of shown)
@@ -78,11 +69,9 @@ export function resultsToJson({
         source: base.source,
       },
       params: sim.params,
-      warheadsPerSilo,
       reductionistPrediction: prediction,
       volleys: shown.map(({ allocation, impacts, aliveAfter: _alive, ...stats }) => ({
         ...stats,
-        survivingWarheads: stats.surviving * warheadsPerSilo,
         allocation: Object.fromEntries(
           [...allocation].map(([i, n]) => [sim.silos[i]?.id ?? String(i), n]),
         ),
@@ -126,7 +115,6 @@ export interface BatchExportInput {
   result: BatchResult
   baseName: string
   seed: number
-  warheadsPerSilo: number
   /** Up-front reductionist prediction, [S, x̄1, x̄2, …]. */
   prediction: number[]
   /** Scenario parameters, written as a header block so the file is self-describing. */
@@ -147,7 +135,6 @@ export function batchSummaryCsv(x: BatchExportInput): string {
     'ci95_high',
     'min',
     'max',
-    'mean_surviving_warheads',
     'reductionist_prediction',
   ])
   const rows = x.result.survivorsByVolley.map((s, i) => {
@@ -161,7 +148,6 @@ export function batchSummaryCsv(x: BatchExportInput): string {
       hi.toFixed(4),
       s.min,
       s.max,
-      (s.mean * x.warheadsPerSilo).toFixed(4),
       x.prediction[i + 1]?.toFixed(4) ?? '',
     ])
   })

@@ -140,8 +140,6 @@ export function MethodologyDialog() {
               One animated run is a single draw. &ldquo;Run trials&rdquo; repeats the whole campaign
               many times, each with its own random seed derived from yours, and reports the mean ±
               standard deviation of surviving silos, the range, and a histogram, as Lawrence does.
-              Surviving warheads = surviving silos × warheads per silo (default 3 for Chinese silos,
-              per Lawrence Table 2 and the DoD estimate).
             </Section>
 
             <Section title="Not modelled yet">

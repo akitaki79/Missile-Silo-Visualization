@@ -42,7 +42,6 @@ from the dropdown. The map centres itself on the average position of your silos.
 | `dataStatus` | `"placeholder"`: approximate or made up. `"published"`: from a cited public dataset, not independently checked. `"verified"`: checked. |
 | `source`     | Plain-text citation: who made the data, which snapshot or revision, and anything left out. |
 | `sources`    | Clickable links, `[{ "label": "...", "url": "https://..." }]`. **Every base needs at least one**; a test enforces it. |
-| `warheadsPerSilo` | *Optional.* Warheads carried by each silo's missile, used for "surviving warheads". If you leave it out, the app uses a per-country default (China: 3, per Lawrence 2026 Table 2 / DoD estimate), otherwise 1. |
 | `silos`      | A list of silos. Each needs a unique `id` and decimal-degree `lat` / `lon`.                        |
 
 ## Rules and tips

@@ -4,8 +4,6 @@ import {
   DEFAULT_FLAGS,
   DEFAULT_INPUTS,
   DEFAULT_MAP_OPTIONS,
-  DEFAULT_WARHEADS_PER_SILO,
-  WARHEADS_PER_SILO_BY_COUNTRY,
 } from '@/config/defaults'
 import { presetSetFor } from '@/config/presets'
 import { scenarioFromSearch, scenarioToSearch, type ScenarioState } from '@/lib/scenarioUrl'
@@ -15,7 +13,6 @@ import type {
   MapOptions,
   MissilePreset,
   NumericField,
-  NumericInputs,
   SimFlag,
   SimulatorParams,
 } from '@/types'
@@ -26,8 +23,6 @@ import type {
  * invalid; `runKey` changes whenever a value that affects a run changes.
  */
 // baseId: null = "not chosen yet", fall back to the first available base.
-// inputs: every numeric field except warheadsPerSilo, which defaults per base.
-// warheadsOverride: user-typed warheads per silo; null = use the base's default.
 // custom: the user chose to edit the weapon values (Custom), so presets don't lock them.
 // countryDefaultsPending: the weapon still has to follow the silo field's country (its
 // first preset) once the base list says which country that is; false when a link set
@@ -45,12 +40,9 @@ type Action =
   | { type: 'setCustom'; value: boolean }
   | { type: 'adoptCountryDefaults'; preset?: MissilePreset }
 
-const { warheadsPerSilo: _unused, ...initialInputs } = DEFAULT_INPUTS
-
 const initialState: State = {
   baseId: null,
-  inputs: initialInputs,
-  warheadsOverride: null,
+  inputs: DEFAULT_INPUTS,
   flags: DEFAULT_FLAGS,
   map: DEFAULT_MAP_OPTIONS,
   custom: false,
@@ -60,17 +52,14 @@ const initialState: State = {
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'setBase':
-      // A new base brings its own warheads-per-silo default, and a base in another
-      // country brings that country's default weapon (its preset set differs).
+      // A base in another country brings that country's default weapon.
       return {
         ...state,
         baseId: action.baseId,
-        warheadsOverride: null,
         inputs: action.preset ? withPreset(state.inputs, action.preset) : state.inputs,
         custom: action.preset ? false : state.custom,
       }
     case 'setInput':
-      if (action.field === 'warheadsPerSilo') return { ...state, warheadsOverride: action.value }
       return { ...state, inputs: { ...state.inputs, [action.field]: action.value } }
     case 'adoptCountryDefaults':
       return {
@@ -89,7 +78,6 @@ function reducer(state: State, action: Action): State {
       return {
         ...state,
         inputs: action.inputs,
-        warheadsOverride: null,
         flags: DEFAULT_FLAGS,
         custom: false,
       }
@@ -112,11 +100,11 @@ function withPreset(inputs: State['inputs'], p: MissilePreset): State['inputs'] 
 /** Defaults for silos in `country`: global defaults with that country's first preset. */
 export function defaultInputsFor(country: string | undefined): State['inputs'] {
   const first = presetSetFor(country).presets[0]
-  return first ? withPreset(initialInputs, first) : initialInputs
+  return first ? withPreset(DEFAULT_INPUTS, first) : DEFAULT_INPUTS
 }
 
 /** The part of the state that "Restore defaults" resets (and Undo puts back). */
-export type ScenarioParams = Pick<State, 'inputs' | 'warheadsOverride' | 'flags'>
+export type ScenarioParams = Pick<State, 'inputs' | 'flags'>
 
 export type ChangeableField = NumericField | SimFlag
 
@@ -125,14 +113,6 @@ function sameValue(a: string, b: string): boolean {
   if (a.trim() === b.trim()) return true
   const x = Number(a.trim())
   return a.trim() !== '' && Number.isFinite(x) && x === Number(b)
-}
-
-export function defaultWarheadsPerSilo(base: BaseSummary | undefined): number {
-  return (
-    base?.warheadsPerSilo ??
-    (base && WARHEADS_PER_SILO_BY_COUNTRY[base.country]) ??
-    DEFAULT_WARHEADS_PER_SILO
-  )
 }
 
 /** Initial state from the page URL, so a shared link reopens the same scenario. */
@@ -173,14 +153,7 @@ export function useSimulatorParams(summaries: BaseSummary[] | null) {
       window.history.replaceState(window.history.state, '', url)
   }, [state, baseId, summaries])
 
-  const inputs = useMemo<NumericInputs>(
-    () => ({
-      ...state.inputs,
-      warheadsPerSilo: state.warheadsOverride ?? String(defaultWarheadsPerSilo(summary)),
-    }),
-    [state.inputs, state.warheadsOverride, summary],
-  )
-
+  const { inputs } = state
   const { values, errors } = useMemo(() => validateInputs(inputs), [inputs])
 
   const params = useMemo<SimulatorParams | null>(() => {
@@ -192,7 +165,7 @@ export function useSimulatorParams(summaries: BaseSummary[] | null) {
   // Identity of a run: changes to any of these make an in-progress run stale.
   const runKey = useMemo(() => {
     if (!params) return null
-    const { warheadsPerSilo: _w, trials: _t, ...run } = params
+    const { trials: _t, ...run } = params
     return JSON.stringify(run)
   }, [params])
 
@@ -203,15 +176,10 @@ export function useSimulatorParams(summaries: BaseSummary[] | null) {
     const defaults = defaultInputsFor(summary?.country)
     for (const f of Object.keys(defaults) as (keyof typeof defaults)[])
       if (!sameValue(state.inputs[f], defaults[f])) out.push(f)
-    if (
-      state.warheadsOverride !== null &&
-      !sameValue(state.warheadsOverride, String(defaultWarheadsPerSilo(summary)))
-    )
-      out.push('warheadsPerSilo')
     for (const f of Object.keys(DEFAULT_FLAGS) as SimFlag[])
       if (state.flags[f] !== DEFAULT_FLAGS[f]) out.push(f)
     return out
-  }, [state.inputs, state.warheadsOverride, state.flags, summary])
+  }, [state.inputs, state.flags, summary])
 
   // Latest values for the stable action callbacks (read at event time, not in render).
   const summariesRef = useRef(summaries)
@@ -248,7 +216,6 @@ export function useSimulatorParams(summaries: BaseSummary[] | null) {
 
   const current: ScenarioParams = {
     inputs: state.inputs,
-    warheadsOverride: state.warheadsOverride,
     flags: state.flags,
   }
 

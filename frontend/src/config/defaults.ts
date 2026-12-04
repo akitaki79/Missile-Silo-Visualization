@@ -19,7 +19,6 @@ export const DEFAULT_INPUTS: NumericInputs = {
   deliveryReliability: '0.95',
   warheadReliability: '0.95',
   seed: '42',
-  warheadsPerSilo: '1',
   trials: '1000',
 }
 
@@ -30,13 +29,6 @@ export const DEFAULT_FLAGS: Record<SimFlag, boolean> = {
   attackerKnowsKills: true,
   reprogram: false,
 }
-
-/**
- * Warheads per silo when a base file doesn't set `warheadsPerSilo`.
- * China: 3, per Lawrence (2026) Table 2 / the DoD estimate.
- */
-export const WARHEADS_PER_SILO_BY_COUNTRY: Record<string, number> = { China: 3 }
-export const DEFAULT_WARHEADS_PER_SILO = 1
 
 export const DEFAULT_MAP_OPTIONS: MapOptions = {
   basemap: 'satellite',
@@ -57,7 +49,6 @@ export const LIMITS: Record<NumericField, { min: number; max: number; integer: b
   deliveryReliability: { min: 0, max: 1, integer: false },
   warheadReliability: { min: 0, max: 1, integer: false },
   seed: { min: 0, max: 2 ** 32 - 1, integer: true },
-  warheadsPerSilo: { min: 1, max: 20, integer: true },
   trials: { min: 10, max: 100_000, integer: true },
 }
 

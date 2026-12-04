@@ -88,7 +88,6 @@ function parseBase(raw: unknown): Base | null {
     typeof raw.countryCode === 'string' && /^[A-Za-z]{2}$/.test(raw.countryCode)
       ? raw.countryCode.toUpperCase()
       : undefined
-  const w = raw.warheadsPerSilo
   return {
     id: raw.id,
     name: typeof raw.name === 'string' ? raw.name : raw.id,
@@ -98,7 +97,6 @@ function parseBase(raw: unknown): Base | null {
     dataStatus,
     source: typeof raw.source === 'string' ? raw.source : '',
     ...(sources.length ? { sources } : {}),
-    ...(typeof w === 'number' && Number.isInteger(w) && w > 0 ? { warheadsPerSilo: w } : {}),
     silos,
   }
 }

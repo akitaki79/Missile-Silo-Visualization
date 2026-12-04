@@ -2,11 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_FLAGS, DEFAULT_INPUTS, DEFAULT_MAP_OPTIONS } from '@/config/defaults'
 import { scenarioFromSearch, scenarioToSearch, type ScenarioState } from '@/lib/scenarioUrl'
 
-const { warheadsPerSilo: _w, ...inputs } = DEFAULT_INPUTS
+const inputs = DEFAULT_INPUTS
 const defaults: ScenarioState = {
   baseId: null,
   inputs,
-  warheadsOverride: null,
   flags: DEFAULT_FLAGS,
   map: DEFAULT_MAP_OPTIONS,
 }
@@ -38,7 +37,6 @@ describe('scenario URL', () => {
         seed: '123',
         trials: '5000',
       },
-      warheadsOverride: '1',
       flags: { attackerKnowsKills: false, reprogram: true },
       map: {
         basemap: 'light',

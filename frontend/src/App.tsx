@@ -43,7 +43,7 @@ export default function App() {
   }
 
   const { summary } = sim
-  const { cepM, lethalRadiusM, volleys, warheadsPerSilo } = sim.values
+  const { cepM, lethalRadiusM, volleys } = sim.values
   const canRun = sim.params !== null && base !== null
   const last = simulation.shown[simulation.shown.length - 1]
   const surviving = last?.surviving ?? summary?.siloCount
@@ -65,15 +65,6 @@ export default function App() {
             <AnimatedNumber value={surviving} format={fmtInt} /> /{' '}
             {summary?.siloCount.toLocaleString()}
           </>
-        ),
-    },
-    {
-      label: 'Warheads',
-      value:
-        surviving === undefined || warheadsPerSilo === undefined ? (
-          '—'
-        ) : (
-          <AnimatedNumber value={surviving * warheadsPerSilo} format={fmtInt} />
         ),
     },
   ]

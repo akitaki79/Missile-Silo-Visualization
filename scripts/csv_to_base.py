@@ -16,7 +16,7 @@ Usage:
       --source "Where the CSV came from" \\
       --source-url "Label|https://..." [--source-url ...] \\
       [--location "Gansu Province"] [--status placeholder|published|verified] \\
-      [--warheads-per-silo 1] [--exclude "Silo 69" ...] [--only-status-prefix Active ...]
+      [--exclude "Silo 69" ...] [--only-status-prefix Active ...]
 
 Standard library only. Prints warnings for duplicate coordinates.
 """
@@ -52,7 +52,6 @@ def main() -> None:
         help='clickable source, e.g. "FAS / Kate Kohn (Tableau)|https://..." (repeatable)',
     )
     p.add_argument("--status", choices=["placeholder", "published", "verified"], default="placeholder")
-    p.add_argument("--warheads-per-silo", type=int)
     p.add_argument(
         "--exclude",
         action="append",
@@ -131,7 +130,6 @@ def main() -> None:
         "dataStatus": args.status,
         "source": args.source,
         **({"sources": sources} if sources else {}),
-        **({"warheadsPerSilo": args.warheads_per_silo} if args.warheads_per_silo else {}),
         "silos": silos,
     }
     out = BASES_DIR / f"{args.id}.json"
