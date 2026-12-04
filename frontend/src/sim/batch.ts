@@ -26,6 +26,11 @@ export interface BatchResult {
   /** Mean delivery / warhead failures per volley across all trials. */
   meanDeliveryFailures: number
   meanWarheadFailures: number
+  /**
+   * Raw outcomes: [volley − 1][trial] → silos surviving. For per-trial export and the
+   * convergence view; trial t used seed deriveSeed(params.seed, t).
+   */
+  survivorsPerTrial: number[][]
 }
 
 export function runBatch(
@@ -65,6 +70,7 @@ export function runBatch(
       .sort((a, b) => a.survivors - b.survivors),
     meanDeliveryFailures: deliveryFailures / volleysFired,
     meanWarheadFailures: warheadFailures / volleysFired,
+    survivorsPerTrial: survivors,
   }
 }
 
@@ -74,5 +80,12 @@ export function summarize(xs: number[]): SummaryStats {
   const mean = xs.reduce((a, b) => a + b, 0) / n
   const variance = n > 1 ? xs.reduce((a, x) => a + (x - mean) ** 2, 0) / (n - 1) : 0
   const sd = Math.sqrt(variance)
-  return { mean, sd, se: sd / Math.sqrt(n), min: Math.min(...xs), max: Math.max(...xs) }
+  // A loop, not Math.min(...xs): spreading 100k values overflows the call stack.
+  let min = Infinity
+  let max = -Infinity
+  for (const x of xs) {
+    if (x < min) min = x
+    if (x > max) max = x
+  }
+  return { mean, sd, se: sd / Math.sqrt(n), min, max }
 }

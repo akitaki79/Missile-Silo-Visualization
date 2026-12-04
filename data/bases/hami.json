@@ -1,0 +1,738 @@
+{
+  "id": "hami",
+  "name": "Hami",
+  "country": "China",
+  "countryCode": "CN",
+  "location": "Xinjiang",
+  "dataStatus": "published",
+  "source": "Open-source satellite-imagery dataset by Kate Kohn (FAS), published on Tableau Public; view snapshot dated 2022-02-23.",
+  "sources": [
+    {
+      "label": "Kate Kohn (FAS), Tableau Public: Hami Missile Silo Field",
+      "url": "https://public.tableau.com/app/profile/kate.kohn/viz/HamiMissileSiloField/Dashboard1"
+    }
+  ],
+  "silos": [
+    {
+      "id": "A1",
+      "lat": 42.443813,
+      "lon": 92.273054,
+      "name": "A1",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "B1",
+      "lat": 42.417078,
+      "lon": 92.254349,
+      "name": "B1",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "B2",
+      "lat": 42.418699,
+      "lon": 92.291951,
+      "name": "B2",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "B3",
+      "lat": 42.41773,
+      "lon": 92.329704,
+      "name": "B3",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "C2",
+      "lat": 42.396388,
+      "lon": 92.266705,
+      "name": "C2",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "C3",
+      "lat": 42.394775,
+      "lon": 92.312139,
+      "name": "C3",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "C4",
+      "lat": 42.392767,
+      "lon": 92.346219,
+      "name": "C4",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "C5",
+      "lat": 42.385297,
+      "lon": 92.378185,
+      "name": "C5",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "C6",
+      "lat": 42.385737,
+      "lon": 92.416577,
+      "name": "C6",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "C7",
+      "lat": 42.38261,
+      "lon": 92.451442,
+      "name": "C7",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "C8",
+      "lat": 42.385391,
+      "lon": 92.482056,
+      "name": "C8",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "C9",
+      "lat": 42.384521,
+      "lon": 92.517312,
+      "name": "C9",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "C11",
+      "lat": 42.381843,
+      "lon": 92.585854,
+      "name": "C11",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "C12",
+      "lat": 42.380655,
+      "lon": 92.621521,
+      "name": "C12",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "C13",
+      "lat": 42.378523,
+      "lon": 92.655141,
+      "name": "C13",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "C14",
+      "lat": 42.37874,
+      "lon": 92.686399,
+      "name": "C14",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "C15",
+      "lat": 42.378334,
+      "lon": 92.72191,
+      "name": "C15",
+      "status": "Structure down"
+    },
+    {
+      "id": "D1",
+      "lat": 42.369828,
+      "lon": 92.213418,
+      "name": "D1",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "D2",
+      "lat": 42.368127,
+      "lon": 92.250973,
+      "name": "D2",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "D3",
+      "lat": 42.367063,
+      "lon": 92.289162,
+      "name": "D3",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "D4",
+      "lat": 42.366296,
+      "lon": 92.327707,
+      "name": "D4",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "D5",
+      "lat": 42.36627,
+      "lon": 92.362062,
+      "name": "D5",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "D6",
+      "lat": 42.365707,
+      "lon": 92.395304,
+      "name": "D6",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "D7",
+      "lat": 42.362998,
+      "lon": 92.431427,
+      "name": "D7",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "D8",
+      "lat": 42.361614,
+      "lon": 92.465606,
+      "name": "D8",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "D9",
+      "lat": 42.363643,
+      "lon": 92.499694,
+      "name": "D9",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "D10",
+      "lat": 42.359888,
+      "lon": 92.532837,
+      "name": "D10",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "D11",
+      "lat": 42.359918,
+      "lon": 92.569461,
+      "name": "D11",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "D12",
+      "lat": 42.35832,
+      "lon": 92.600105,
+      "name": "D12",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "D14",
+      "lat": 42.354875,
+      "lon": 92.668783,
+      "name": "D14",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "D15",
+      "lat": 42.355456,
+      "lon": 92.704862,
+      "name": "D15",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "D16",
+      "lat": 42.354237,
+      "lon": 92.737917,
+      "name": "D16",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "E1",
+      "lat": 42.348411,
+      "lon": 92.189377,
+      "name": "E1",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E2",
+      "lat": 42.345423,
+      "lon": 92.22884,
+      "name": "E2",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E3",
+      "lat": 42.345964,
+      "lon": 92.264802,
+      "name": "E3",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E4",
+      "lat": 42.343345,
+      "lon": 92.304642,
+      "name": "E4",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E5",
+      "lat": 42.342513,
+      "lon": 92.342388,
+      "name": "E5",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E6",
+      "lat": 42.342264,
+      "lon": 92.377446,
+      "name": "E6",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E7",
+      "lat": 42.343807,
+      "lon": 92.412173,
+      "name": "E7",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "E8",
+      "lat": 42.341993,
+      "lon": 92.446444,
+      "name": "E8",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "E9",
+      "lat": 42.340473,
+      "lon": 92.480797,
+      "name": "E9",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "E10",
+      "lat": 42.339933,
+      "lon": 92.517667,
+      "name": "E10",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "E11",
+      "lat": 42.33831,
+      "lon": 92.551533,
+      "name": "E11",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E12",
+      "lat": 42.33887,
+      "lon": 92.584702,
+      "name": "E12",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E13",
+      "lat": 42.336023,
+      "lon": 92.614942,
+      "name": "E13",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E14",
+      "lat": 42.336012,
+      "lon": 92.649827,
+      "name": "E14",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "E15",
+      "lat": 42.334044,
+      "lon": 92.68593,
+      "name": "E15",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E16",
+      "lat": 42.333834,
+      "lon": 92.720556,
+      "name": "E16",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "E17",
+      "lat": 42.332647,
+      "lon": 92.754487,
+      "name": "E17",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "F1",
+      "lat": 42.322616,
+      "lon": 92.212671,
+      "name": "F1",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "F2",
+      "lat": 42.322723,
+      "lon": 92.246415,
+      "name": "F2",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "F3",
+      "lat": 42.321498,
+      "lon": 92.284246,
+      "name": "F3",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "F4",
+      "lat": 42.320891,
+      "lon": 92.328907,
+      "name": "F4",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "F5",
+      "lat": 42.319622,
+      "lon": 92.360436,
+      "name": "F5",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "F6",
+      "lat": 42.320927,
+      "lon": 92.396141,
+      "name": "F6",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "F7",
+      "lat": 42.318997,
+      "lon": 92.429049,
+      "name": "F7",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "F8",
+      "lat": 42.3177,
+      "lon": 92.46392,
+      "name": "F8",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "F9",
+      "lat": 42.31834,
+      "lon": 92.49906,
+      "name": "F9",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "F10",
+      "lat": 42.318202,
+      "lon": 92.531127,
+      "name": "F10",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "F11",
+      "lat": 42.3153,
+      "lon": 92.567561,
+      "name": "F11",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "F12",
+      "lat": 42.3168,
+      "lon": 92.599294,
+      "name": "F12",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "F13",
+      "lat": 42.314067,
+      "lon": 92.633242,
+      "name": "F13",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "F14",
+      "lat": 42.31314,
+      "lon": 92.668507,
+      "name": "F14",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "F15",
+      "lat": 42.312624,
+      "lon": 92.700355,
+      "name": "F15",
+      "status": "Structure down"
+    },
+    {
+      "id": "F16",
+      "lat": 42.311348,
+      "lon": 92.736407,
+      "name": "F16",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "G1",
+      "lat": 42.301144,
+      "lon": 92.313555,
+      "name": "G1",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "G2",
+      "lat": 42.298614,
+      "lon": 92.344763,
+      "name": "G2",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "G3",
+      "lat": 42.297794,
+      "lon": 92.383484,
+      "name": "G3",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "G4",
+      "lat": 42.298743,
+      "lon": 92.412712,
+      "name": "G4",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "G6",
+      "lat": 42.297625,
+      "lon": 92.479429,
+      "name": "G6",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "G7",
+      "lat": 42.296158,
+      "lon": 92.513227,
+      "name": "G7",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "G8",
+      "lat": 42.29435,
+      "lon": 92.54772,
+      "name": "G8",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "G9",
+      "lat": 42.295183,
+      "lon": 92.582237,
+      "name": "G9",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "G10",
+      "lat": 42.293181,
+      "lon": 92.614165,
+      "name": "G10",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "G11",
+      "lat": 42.293151,
+      "lon": 92.650562,
+      "name": "G11",
+      "status": "Structure down"
+    },
+    {
+      "id": "G12",
+      "lat": 42.29188,
+      "lon": 92.68438,
+      "name": "G12",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "G13",
+      "lat": 42.290481,
+      "lon": 92.718159,
+      "name": "G13",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "H1",
+      "lat": 42.275369,
+      "lon": 92.460684,
+      "name": "H1",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H2",
+      "lat": 42.274871,
+      "lon": 92.495414,
+      "name": "H2",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H3",
+      "lat": 42.274713,
+      "lon": 92.530655,
+      "name": "H3",
+      "status": "Structure down"
+    },
+    {
+      "id": "H4",
+      "lat": 42.273911,
+      "lon": 92.562973,
+      "name": "H4",
+      "status": "Structure down"
+    },
+    {
+      "id": "H5",
+      "lat": 42.271597,
+      "lon": 92.598257,
+      "name": "H5",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "H6",
+      "lat": 42.271346,
+      "lon": 92.631078,
+      "name": "H6",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "H7",
+      "lat": 42.271021,
+      "lon": 92.664692,
+      "name": "H7",
+      "status": "Structure down"
+    },
+    {
+      "id": "H8",
+      "lat": 42.268396,
+      "lon": 92.698774,
+      "name": "H8",
+      "status": "Structure down"
+    },
+    {
+      "id": "I1",
+      "lat": 42.254847,
+      "lon": 92.475398,
+      "name": "I1",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "I2",
+      "lat": 42.253029,
+      "lon": 92.513021,
+      "name": "I2",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "I3",
+      "lat": 42.251148,
+      "lon": 92.545681,
+      "name": "I3",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "I4",
+      "lat": 42.250788,
+      "lon": 92.582394,
+      "name": "I4",
+      "status": "Structure down"
+    },
+    {
+      "id": "I5",
+      "lat": 42.249385,
+      "lon": 92.614428,
+      "name": "I5",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "I6",
+      "lat": 42.247855,
+      "lon": 92.64687,
+      "name": "I6",
+      "status": "Structure down"
+    },
+    {
+      "id": "I7",
+      "lat": 42.247136,
+      "lon": 92.680767,
+      "name": "I7",
+      "status": "Structure down"
+    },
+    {
+      "id": "J1",
+      "lat": 42.231781,
+      "lon": 92.494204,
+      "name": "J1",
+      "status": "Structure down"
+    },
+    {
+      "id": "J2",
+      "lat": 42.232211,
+      "lon": 92.529652,
+      "name": "J2",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "J3",
+      "lat": 42.229854,
+      "lon": 92.561472,
+      "name": "J3",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "J4",
+      "lat": 42.229154,
+      "lon": 92.596307,
+      "name": "J4",
+      "status": "Structure down"
+    },
+    {
+      "id": "J5",
+      "lat": 42.228188,
+      "lon": 92.630581,
+      "name": "J5",
+      "status": "Structure down"
+    },
+    {
+      "id": "J6",
+      "lat": 42.226192,
+      "lon": 92.662122,
+      "name": "J6",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "K1",
+      "lat": 42.210331,
+      "lon": 92.513756,
+      "name": "K1",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "K2",
+      "lat": 42.20774,
+      "lon": 92.541989,
+      "name": "K2",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "K3",
+      "lat": 42.207712,
+      "lon": 92.576419,
+      "name": "K3",
+      "status": "Structure up (short dome)"
+    },
+    {
+      "id": "K4",
+      "lat": 42.204595,
+      "lon": 92.614385,
+      "name": "K4",
+      "status": "Structure up (long dome)"
+    },
+    {
+      "id": "K5",
+      "lat": 42.204006,
+      "lon": 92.644822,
+      "name": "K5",
+      "status": "Structure down"
+    }
+  ]
+}

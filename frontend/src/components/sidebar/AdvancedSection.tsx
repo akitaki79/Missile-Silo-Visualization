@@ -1,108 +1,136 @@
-import { ChevronDown } from 'lucide-react'
-import { useState } from 'react'
-import { PanelSection } from '@/components/PanelSection'
+import { UndoableResetButton } from '@/components/UndoableResetButton'
+import { CollapsibleSection, SubGroup } from '@/components/CollapsibleSection'
+import { Hint } from '@/components/Hint'
 import { LEFT_SECTIONS } from '@/components/sections'
 import { UnitInput } from '@/components/UnitInput'
-import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Label } from '@/components/ui/label'
-import type { SimulatorParamsApi } from '@/hooks/useSimulatorParams'
-import { cn } from '@/lib/utils'
-import type { SimFlag } from '@/types'
+import { defaultWarheadsPerSilo, type SimulatorParamsApi } from '@/hooks/useSimulatorParams'
+import type { NumericField, SimFlag } from '@/types'
 
-const FLAGS: { flag: SimFlag; label: string; scope: string; hint: string }[] = [
-  {
-    flag: 'reprogram',
-    label: 'Reprogram detected boost failures',
-    scope: 'Within a volley',
-    hint: 'Boost failures are replaced from reserves before allocation (Davis & Schilling). TKP becomes SSKP · R_wh.',
-  },
+/** Simulation values people rarely change. Everything here has a sensible default. */
+const ADVANCED_FIELDS: readonly (NumericField | SimFlag)[] = [
+  'deliveryReliability',
+  'warheadReliability',
+  'attackerKnowsKills',
+  'reprogram',
+  'warheadsPerSilo',
+]
+
+const FLAGS: { flag: SimFlag; label: string; hint: string }[] = [
   {
     flag: 'attackerKnowsKills',
     label: 'Attacker knows which silos were destroyed',
-    scope: 'Between volleys',
-    hint: 'Perfect damage assessment: later volleys target only surviving silos.',
+    hint: 'Later volleys target only the silos that survived',
+  },
+  {
+    flag: 'reprogram',
+    label: 'Reprogram detected boost failures',
+    hint: 'Boost failures are replaced before warheads are assigned',
   },
 ]
 
-export function AdvancedSection({ sim }: { sim: SimulatorParamsApi }) {
-  const { inputs, errors, state, actions } = sim
-  const [userOpen, setUserOpen] = useState(false)
-  // Never hide an invalid field behind a collapsed section.
-  const hasError = Boolean(errors.seed ?? errors.warheadsPerSilo ?? errors.trials)
+/**
+ * Advanced simulation settings, grouped by what they do, plus Restore defaults.
+ * Collapsed by default; says "n changed" when hidden values aren't defaults; opens
+ * itself when one of its fields is invalid and stays open while you edit.
+ */
+export function AdvancedSection({
+  sim,
+  open: userOpen,
+  onOpenChange: setUserOpen,
+}: {
+  sim: SimulatorParamsApi
+  /** Lifted so the rail can open it. */
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  const { inputs, errors, state, actions, summary } = sim
+  const hasError = ADVANCED_FIELDS.some((f) => f in errors)
   const open = userOpen || hasError
-  const Icon = LEFT_SECTIONS.advanced.icon
+  const hiddenChanges = sim.changed.filter((f) => ADVANCED_FIELDS.includes(f)).length
+
+  const edit = (field: NumericField, value: string) => {
+    setUserOpen(true) // a section opened by an error mustn't snap shut once it's fixed
+    actions.setInput(field, value)
+  }
 
   return (
-    <Collapsible open={open} onOpenChange={setUserOpen}>
-      <PanelSection
-        section={LEFT_SECTIONS.advanced}
-        heading={
-          <CollapsibleTrigger asChild>
-            <Button
-              variant="ghost"
-              className="-mx-2 h-8 w-[calc(100%+1rem)] justify-start gap-2 px-2 text-sm font-semibold"
-            >
-              <Icon className="text-muted-foreground" aria-hidden />
-              {LEFT_SECTIONS.advanced.title}
-              <ChevronDown
-                className={cn(
-                  'ml-auto text-muted-foreground transition-transform',
-                  open && 'rotate-180',
-                )}
-                aria-hidden
-              />
-            </Button>
-          </CollapsibleTrigger>
-        }
-      >
-        <CollapsibleContent className="grid gap-4 pt-4">
-          {FLAGS.map(({ flag, label, scope, hint }) => (
-            <div key={flag} className="flex items-start gap-2.5">
-              <Checkbox
-                id={`flag-${flag}`}
-                checked={state.flags[flag]}
-                onCheckedChange={(c) => actions.setFlag(flag, c === true)}
-                className="mt-0.5"
-              />
-              <div className="grid gap-1">
-                <p className="eyebrow-muted">{scope}</p>
-                <Label htmlFor={`flag-${flag}`} className="text-sm leading-snug font-normal">
-                  {label}
-                </Label>
-                <p className="text-xs leading-relaxed text-muted-foreground">{hint}</p>
-              </div>
+    <CollapsibleSection
+      section={LEFT_SECTIONS.advanced}
+      open={open}
+      onOpenChange={setUserOpen}
+      changed={hiddenChanges}
+    >
+      <SubGroup title="Reliability">
+        <div className="grid grid-cols-2 items-start gap-3">
+          <UnitInput
+            label="Delivery"
+            value={inputs.deliveryReliability}
+            onChange={(v) => edit('deliveryReliability', v)}
+            error={errors.deliveryReliability}
+            hint="Chance a missile survives boost (0–1). A failure delivers nothing"
+          />
+          <UnitInput
+            label="Warhead"
+            value={inputs.warheadReliability}
+            onChange={(v) => edit('warheadReliability', v)}
+            error={errors.warheadReliability}
+            hint="Chance an arriving warhead detonates (0–1). Failures are duds"
+          />
+        </div>
+      </SubGroup>
+
+      <SubGroup title="Attacker capabilities">
+        {FLAGS.map(({ flag, label, hint }) => (
+          <div key={flag} className="flex items-start gap-2.5">
+            <Checkbox
+              id={`flag-${flag}`}
+              checked={state.flags[flag]}
+              onCheckedChange={(c) => actions.setFlag(flag, c === true)}
+              className="mt-0.5"
+            />
+            <div className="flex items-start gap-1">
+              <Label htmlFor={`flag-${flag}`} className="text-sm leading-snug font-normal">
+                {label}
+              </Label>
+              <Hint label={`About: ${label}`}>{hint}</Hint>
             </div>
-          ))}
-          <div className="grid grid-cols-2 items-start gap-3">
-            <UnitInput
-              label="Warheads per silo"
-              inputMode="numeric"
-              value={inputs.warheadsPerSilo}
-              onChange={(v) => actions.setInput('warheadsPerSilo', v)}
-              error={errors.warheadsPerSilo}
-              hint="Default from base data"
-            />
-            <UnitInput
-              label="RNG seed"
-              inputMode="numeric"
-              value={inputs.seed}
-              onChange={(v) => actions.setInput('seed', v)}
-              error={errors.seed}
-              hint="Same seed, same run"
-            />
-            <UnitInput
-              label="Monte Carlo trials"
-              inputMode="numeric"
-              value={inputs.trials}
-              onChange={(v) => actions.setInput('trials', v)}
-              error={errors.trials}
-              hint="For “Run N trials”"
-            />
           </div>
-        </CollapsibleContent>
-      </PanelSection>
-    </Collapsible>
+        ))}
+      </SubGroup>
+
+      <SubGroup title="Target data">
+        <div className="grid grid-cols-2 items-start gap-3">
+          <UnitInput
+            label="Warheads per silo"
+            inputMode="numeric"
+            value={inputs.warheadsPerSilo}
+            onChange={(v) => edit('warheadsPerSilo', v)}
+            error={errors.warheadsPerSilo}
+            hint={`Warheads on the missile in each silo. Surviving warheads = surviving silos × this. This silo field's data says ${defaultWarheadsPerSilo(summary)}`}
+          />
+        </div>
+      </SubGroup>
+
+      <RestoreDefaults sim={sim} />
+    </CollapsibleSection>
+  )
+}
+
+/** Resets every simulation value (common and advanced); keeps silo field and display. */
+function RestoreDefaults({ sim }: { sim: SimulatorParamsApi }) {
+  const n = sim.changed.length
+  return (
+    <UndoableResetButton
+      label="Restore simulation defaults"
+      changed={n}
+      doneMessage={`Defaults restored: ${n} ${n === 1 ? 'value' : 'values'} reset. Undo available.`}
+      onReset={() => {
+        const previous = sim.current
+        sim.actions.resetParams()
+        return () => sim.actions.replaceParams(previous)
+      }}
+    />
   )
 }

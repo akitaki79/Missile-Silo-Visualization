@@ -86,10 +86,18 @@ in the file.
 
 - **Theme:** every colour, radius, and font lives in CSS variables in
   `frontend/src/index.css`. shadcn components read them, and so do the map paint colours. Files in
-  `src/components/ui/` are shadcn-generated, so don't edit them by hand.
+  `src/components/ui/` are shadcn-generated, so don't edit them by hand. A few carry small,
+  commented local fixes: `button.tsx` (hover contrast, full-size fill, oklab colour mixes) and
+  `scroll-area.tsx` (`viewportProps`, so a scroll region can be keyboard-focusable).
 - **Data access:** `src/api/bases.ts` is the only module that knows where data comes from.
 - **State:** `useSimulatorParams` (one reducer) holds all parameters and map options, and exposes
   `params`, which is fully validated or `null`. `usePanelState` holds the panel UI state separately.
+- **Shareable scenarios:** the scenario is mirrored into the URL query (`src/lib/scenarioUrl.ts`;
+  only non-default values, e.g. `?base=yumen&cep=120&seed=7`), so a link reopens the same run.
+  The link button in the controls header copies it.
+- **Layout:** left panel = the scenario (Target → Missile → Attack → Advanced, presets first);
+  map display options live in the map's **Map layers** button; right panel = tabs (Single run,
+  Monte Carlo, Model), and each run button switches to the tab that shows its output.
 - **Defaults and presets:** `src/config/defaults.ts`. Missile presets and reliabilities are from
   Lawrence (2026), Tables 1, 3 and 5. Missiles per volley and volleys are placeholders.
 - **Simulation:** `src/sim/` is plain TypeScript with no React. Each module's header cites the paper

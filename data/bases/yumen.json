@@ -2,8 +2,16 @@
   "id": "yumen",
   "name": "Yumen",
   "country": "China",
-  "dataStatus": "placeholder",
-  "source": "Project spreadsheet 'Artifacts - Yumen' (data/raw/yumen-artifacts.csv); original source to be cited. 119 silos; 27 support structures omitted. Silo 69 excluded: its coordinates duplicate Silo 62 in the spreadsheet.",
+  "countryCode": "CN",
+  "location": "Gansu",
+  "dataStatus": "published",
+  "source": "Open-source satellite-imagery dataset by Kate Kohn (FAS), published on Tableau Public; same rows as the project's 'Artifacts - Yumen' spreadsheet. Silo 69 excluded: its coordinates duplicate Silo 62 in the source.",
+  "sources": [
+    {
+      "label": "Kate Kohn (FAS), Tableau Public: Yumen Missile Silo Field",
+      "url": "https://public.tableau.com/app/profile/kate.kohn/viz/YumenMissileSiloField/Dashboard1"
+    }
+  ],
   "silos": [
     {
       "id": "Y001",

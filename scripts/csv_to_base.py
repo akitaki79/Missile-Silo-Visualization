@@ -3,14 +3,20 @@
 
 Expected columns: Latitude, Longitude, Status, Structure Number, Type of Structure.
 Only rows whose type is "Silo" become silos; other structures are skipped.
-Silo ids are built from the structure number ("Silo 7" -> "Y007" with --prefix Y).
-Each silo keeps its original name and construction status as extra fields.
+
+Silo ids:
+  --prefix Y          "Silo 7" -> "Y007" (trailing number, zero-padded)
+  --ids-from-names    keep the source's designation ("A-02", "K5"); use when numbers repeat
+                      across letters, as in Minuteman flights or the Hami field
+Each silo keeps its original name and status as extra fields.
 
 Usage:
   python3 scripts/csv_to_base.py data/raw/yumen-artifacts.csv \\
-      --id yumen --name Yumen --country China --prefix Y \\
-      --source "Where the CSV came from" [--status placeholder|verified] \\
-      [--exclude "Silo 69" ...]
+      --id yumen --name Yumen --country China --country-code CN --prefix Y \\
+      --source "Where the CSV came from" \\
+      --source-url "Label|https://..." [--source-url ...] \\
+      [--location "Gansu Province"] [--status placeholder|published|verified] \\
+      [--warheads-per-silo 1] [--exclude "Silo 69" ...] [--only-status-prefix Active ...]
 
 Standard library only. Prints warnings for duplicate coordinates.
 """
@@ -32,9 +38,21 @@ def main() -> None:
     p.add_argument("--id", required=True, help="base id; also the output filename")
     p.add_argument("--name", required=True)
     p.add_argument("--country", required=True)
-    p.add_argument("--prefix", required=True, help="silo id prefix, e.g. Y")
-    p.add_argument("--source", required=True)
-    p.add_argument("--status", choices=["placeholder", "verified"], default="placeholder")
+    p.add_argument("--country-code", help="ISO 3166-1 alpha-2, e.g. CN (drives the flag)")
+    p.add_argument("--location", help='e.g. "Gansu Province" or "Montana"')
+    ids = p.add_mutually_exclusive_group(required=True)
+    ids.add_argument("--prefix", help="silo id prefix, e.g. Y")
+    ids.add_argument("--ids-from-names", action="store_true", help="use the structure designation as the id")
+    p.add_argument("--source", required=True, help="plain-text citation")
+    p.add_argument(
+        "--source-url",
+        action="append",
+        default=[],
+        metavar="LABEL|URL",
+        help='clickable source, e.g. "FAS / Kate Kohn (Tableau)|https://..." (repeatable)',
+    )
+    p.add_argument("--status", choices=["placeholder", "published", "verified"], default="placeholder")
+    p.add_argument("--warheads-per-silo", type=int)
     p.add_argument(
         "--exclude",
         action="append",
@@ -42,7 +60,21 @@ def main() -> None:
         metavar="NAME",
         help='structure name to leave out, e.g. "Silo 69" (repeatable)',
     )
+    p.add_argument(
+        "--only-status-prefix",
+        action="append",
+        default=[],
+        metavar="TEXT",
+        help='keep only silos whose Status starts with TEXT, e.g. "Active" (repeatable)',
+    )
     args = p.parse_args()
+
+    sources = []
+    for item in args.source_url:
+        label, sep, url = item.partition("|")
+        if not sep or not re.match(r"^https?://\S+$", url.strip()):
+            sys.exit(f"--source-url must be 'Label|https://...', got {item!r}")
+        sources.append({"label": label.strip(), "url": url.strip()})
 
     silos = []
     skipped = defaultdict(int)
@@ -53,26 +85,35 @@ def main() -> None:
                 skipped[kind] += 1
                 continue
             name = row["Structure Number"].strip()
+            status = row["Status"].strip()
             if name in args.exclude:
                 print(f"Excluding {name} (line {line})", file=sys.stderr)
                 continue
-            match = re.search(r"(\d+)\s*$", name)
-            if not match:
-                sys.exit(f"line {line}: can't find a number in structure name {name!r}")
+            if args.only_status_prefix and not any(status.startswith(s) for s in args.only_status_prefix):
+                skipped[f"silo with status {status!r}"] += 1
+                continue
+            if args.ids_from_names:
+                silo_id = re.sub(r"\s+", "", name)
+            else:
+                match = re.search(r"(\d+)\s*$", name)
+                if not match:
+                    sys.exit(f"line {line}: can't find a number in structure name {name!r}")
+                silo_id = f"{args.prefix}{int(match.group(1)):03d}"
             silos.append(
                 {
-                    "id": f"{args.prefix}{int(match.group(1)):03d}",
+                    "id": silo_id,
                     "lat": round(float(row["Latitude"]), 6),
                     "lon": round(float(row["Longitude"]), 6),
                     "name": name,
-                    "status": row["Status"].strip(),
+                    "status": status,
                 }
             )
 
-    silos.sort(key=lambda s: s["id"])
+    silos.sort(key=lambda s: natural_key(s["id"]))
     ids = [s["id"] for s in silos]
     if len(set(ids)) != len(ids):
-        sys.exit("duplicate silo numbers in CSV")
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        sys.exit(f"duplicate silo ids: {dupes} (try --ids-from-names)")
 
     by_coord = defaultdict(list)
     for s in silos:
@@ -85,14 +126,22 @@ def main() -> None:
         "id": args.id,
         "name": args.name,
         "country": args.country,
+        **({"countryCode": args.country_code.upper()} if args.country_code else {}),
+        **({"location": args.location} if args.location else {}),
         "dataStatus": args.status,
         "source": args.source,
+        **({"sources": sources} if sources else {}),
+        **({"warheadsPerSilo": args.warheads_per_silo} if args.warheads_per_silo else {}),
         "silos": silos,
     }
     out = BASES_DIR / f"{args.id}.json"
     out.write_text(json.dumps(base, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     skipped_desc = ", ".join(f"{n} {k}" for k, n in sorted(skipped.items())) or "none"
-    print(f"Wrote {len(silos)} silos to {out} (skipped non-silo rows: {skipped_desc})")
+    print(f"Wrote {len(silos)} silos to {out} (skipped: {skipped_desc})")
+
+
+def natural_key(s: str):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
 
 
 if __name__ == "__main__":

@@ -1,4 +1,7 @@
+import type { BatchResult } from '@/sim/batch'
 import { REFERENCES } from '@/sim/references'
+import { deriveSeed } from '@/sim/rng'
+import { ci95 } from '@/lib/montecarlo'
 import type { SimState } from '@/sim/types'
 import type { BaseSummary } from '@/types'
 
@@ -110,4 +113,74 @@ export function downloadFile(filename: string, content: string, mime: string) {
   a.download = filename
   a.click()
   URL.revokeObjectURL(url)
+}
+
+/** A CSV cell: quoted when it contains a comma, quote or newline (RFC 4180). */
+function cell(v: string | number): string {
+  const t = String(v)
+  return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t
+}
+const row = (xs: (string | number)[]) => xs.map(cell).join(',')
+
+export interface BatchExportInput {
+  result: BatchResult
+  baseName: string
+  seed: number
+  warheadsPerSilo: number
+  /** Up-front reductionist prediction, [S, x̄1, x̄2, …]. */
+  prediction: number[]
+  /** Scenario parameters, written as a header block so the file is self-describing. */
+  scenario: Record<string, string | number | boolean>
+}
+
+/** Monte Carlo summary: one row per volley (mean, SD, SE, 95% CI, range, prediction). */
+export function batchSummaryCsv(x: BatchExportInput): string {
+  const meta = Object.entries({ base: x.baseName, trials: x.result.trials, ...x.scenario }).map(
+    ([k, v]) => row(['#', k, typeof v === 'boolean' ? String(v) : v]),
+  )
+  const header = row([
+    'volley',
+    'mean_surviving_silos',
+    'sd',
+    'se',
+    'ci95_low',
+    'ci95_high',
+    'min',
+    'max',
+    'mean_surviving_warheads',
+    'reductionist_prediction',
+  ])
+  const rows = x.result.survivorsByVolley.map((s, i) => {
+    const [lo, hi] = ci95(s)
+    return row([
+      i + 1,
+      s.mean.toFixed(4),
+      s.sd.toFixed(4),
+      s.se.toFixed(4),
+      lo.toFixed(4),
+      hi.toFixed(4),
+      s.min,
+      s.max,
+      (s.mean * x.warheadsPerSilo).toFixed(4),
+      x.prediction[i + 1]?.toFixed(4) ?? '',
+    ])
+  })
+  return [...meta, header, ...rows].join('\n') + '\n'
+}
+
+/** Every trial: its seed (re-run it with that seed for the identical draw) and survivors. */
+export function batchTrialsCsv(x: BatchExportInput): string {
+  const volleys = x.result.survivorsPerTrial.length
+  const header = row([
+    'trial',
+    'seed',
+    ...Array.from({ length: volleys }, (_, v) => `surviving_after_volley_${v + 1}`),
+  ])
+  const lines = [header]
+  for (let t = 0; t < x.result.trials; t++) {
+    const cols: (string | number)[] = [t + 1, deriveSeed(x.seed, t)]
+    for (let v = 0; v < volleys; v++) cols.push(x.result.survivorsPerTrial[v]?.[t] ?? '')
+    lines.push(row(cols))
+  }
+  return lines.join('\n') + '\n'
 }

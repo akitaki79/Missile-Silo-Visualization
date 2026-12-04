@@ -86,14 +86,23 @@ export function useSimulation(
     }
   }, [phase])
 
+  // Firing while stale starts a fresh run with the new parameters (no separate Reset step).
   const fire = useCallback(() => {
-    if (!base || !params || !runKey || stale || phase === 'animating' || phase === 'done') return
+    if (!base || !params || !runKey || phase === 'animating') return
+    if (phase === 'done' && !stale) return
     setProgress(0)
     setRun((r) => {
-      const current = r ?? { sim: initSim(base.silos, params), key: runKey, revealed: 0 }
+      const current =
+        r && r.key === runKey ? r : { sim: initSim(base.silos, params), key: runKey, revealed: 0 }
       return { ...current, sim: runVolley(current.sim) }
     })
   }, [base, params, runKey, stale, phase])
+
+  // Reveal the animating volley immediately (HIG: let people cancel motion).
+  const skipAnimation = useCallback(() => {
+    setProgress(1)
+    setRun((r) => (r ? { ...r, revealed: r.sim.volleys.length } : r))
+  }, [])
 
   const reset = useCallback(() => {
     setRun(null)
@@ -162,6 +171,7 @@ export function useSimulation(
     impacts,
     prediction,
     fire,
+    skipAnimation,
     reset,
   }
 }

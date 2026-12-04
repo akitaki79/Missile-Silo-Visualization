@@ -7,7 +7,7 @@
  *
  * Either way, invalid files are skipped with a console warning (matching the backend).
  */
-import type { Base, BaseSummary, DataStatus, Silo } from '@/types'
+import type { Base, BaseSummary, DataStatus, Silo, SourceLink } from '@/types'
 
 const API_URL = normalizeApiUrl(import.meta.env.VITE_API_URL)
 
@@ -72,14 +72,32 @@ function parseBase(raw: unknown): Base | null {
     silos.push({ id: s.id, lat, lon })
   }
   if (silos.length === 0) return null
-  const dataStatus: DataStatus = raw.dataStatus === 'verified' ? 'verified' : 'placeholder'
+  const dataStatus: DataStatus =
+    raw.dataStatus === 'verified' || raw.dataStatus === 'published' ? raw.dataStatus : 'placeholder'
+  // Only http(s) links are kept: these end up as <a href>.
+  const sources: SourceLink[] = Array.isArray(raw.sources)
+    ? raw.sources.filter(
+        (x): x is SourceLink =>
+          isRecord(x) &&
+          typeof x.label === 'string' &&
+          typeof x.url === 'string' &&
+          /^https?:\/\/\S+$/.test(x.url),
+      )
+    : []
+  const code =
+    typeof raw.countryCode === 'string' && /^[A-Za-z]{2}$/.test(raw.countryCode)
+      ? raw.countryCode.toUpperCase()
+      : undefined
   const w = raw.warheadsPerSilo
   return {
     id: raw.id,
     name: typeof raw.name === 'string' ? raw.name : raw.id,
     country: typeof raw.country === 'string' ? raw.country : '',
+    ...(code ? { countryCode: code } : {}),
+    ...(typeof raw.location === 'string' ? { location: raw.location } : {}),
     dataStatus,
     source: typeof raw.source === 'string' ? raw.source : '',
+    ...(sources.length ? { sources } : {}),
     ...(typeof w === 'number' && Number.isInteger(w) && w > 0 ? { warheadsPerSilo: w } : {}),
     silos,
   }

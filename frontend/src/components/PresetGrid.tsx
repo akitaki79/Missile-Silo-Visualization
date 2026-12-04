@@ -1,27 +1,22 @@
 import { Card } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import type { MissilePreset, NumericField } from '@/types'
-
-type PresetValues = Partial<Record<NumericField, number>>
+import type { MissilePreset } from '@/types'
 
 interface PresetGridProps {
   presets: MissilePreset[]
-  /** Current parsed values; a field is undefined while its input is invalid. */
-  values: PresetValues
+  /** Selected preset id; undefined = Custom. */
+  selectedId: string | undefined
   onSelect: (preset: MissilePreset) => void
+  /** Choose Custom: keep the current values and unlock the fields. */
+  onCustom: () => void
 }
 
-const MATCH_FIELDS = ['cepM', 'lethalRadiusM', 'deliveryReliability', 'warheadReliability'] as const
-
 /**
- * 2-column grid of selectable preset cards. Selection is derived from the current
- * values rather than stored, so hand-edited values that match a preset still
- * highlight it, and anything else highlights the trailing "Custom" card.
+ * 2-column grid of preset cards plus Custom. While a preset is selected its values are
+ * locked in the fields; Custom (or clicking into a field) unlocks them.
  */
-export function PresetGrid({ presets, values, onSelect }: PresetGridProps) {
-  const selectedId = presets.find((p) => MATCH_FIELDS.every((f) => p[f] === values[f]))?.id
-
+export function PresetGrid({ presets, selectedId, onSelect, onCustom }: PresetGridProps) {
   return (
     <div role="radiogroup" aria-label="Missile presets" className="grid grid-cols-2 gap-2">
       {presets.map((p) => (
@@ -37,7 +32,12 @@ export function PresetGrid({ presets, values, onSelect }: PresetGridProps) {
           <TooltipContent className="max-w-60">{p.source}</TooltipContent>
         </Tooltip>
       ))}
-      <PresetCard label="Custom" value="Edit fields above" selected={selectedId === undefined} />
+      <PresetCard
+        label="Custom"
+        value="Edit the fields below"
+        selected={selectedId === undefined}
+        onClick={selectedId === undefined ? undefined : onCustom}
+      />
     </div>
   )
 }
@@ -59,7 +59,7 @@ function PresetCard({
       type="button"
       role="radio"
       aria-checked={selected}
-      // "Custom" reflects state; it isn't itself something you can pick.
+      // Already-selected Custom has nothing to do, so it isn't clickable.
       disabled={!onClick}
       onClick={onClick}
       className="group rounded-xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-default"
@@ -69,11 +69,17 @@ function PresetCard({
         size="sm"
         className={cn(
           'h-full gap-1 px-3 transition-colors group-enabled:group-hover:bg-accent',
-          selected && 'selected-maroon group-enabled:group-hover:bg-maroon/12',
+          // Plain utilities (not a custom @utility) so tailwind-merge drops the
+          // Card's own bg-card / ring-foreground/10; otherwise the selection never shows.
+          selected &&
+            'bg-maroon/8 text-maroon ring-[1.5px] ring-maroon group-enabled:group-hover:bg-maroon/12',
         )}
       >
         <span className="text-xs leading-tight font-semibold">{label}</span>
-        <span className="text-xs text-current/75 tabular-nums">{value}</span>
+        {/* Full strength when selected: 75% maroon on the maroon tint is only 4.25:1. */}
+        <span className="text-xs text-current/75 tabular-nums group-aria-checked:text-current">
+          {value}
+        </span>
       </Card>
     </button>
   )

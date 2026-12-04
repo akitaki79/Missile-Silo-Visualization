@@ -1,0 +1,1067 @@
+{
+  "id": "minot",
+  "name": "Minot AFB",
+  "country": "United States",
+  "countryCode": "US",
+  "location": "North Dakota (91st Missile Wing)",
+  "dataStatus": "published",
+  "source": "Launch-facility coordinates from Wikipedia (revision 1366867550), which cites a public launch-site listing; 740th, 741st and 742nd MS.",
+  "sources": [
+    {
+      "label": "Wikipedia: 91st Missile Wing LGM-30 Minuteman missile launch sites",
+      "url": "https://en.wikipedia.org/w/index.php?title=91st_Missile_Wing_LGM-30_Minuteman_missile_launch_sites&oldid=1366867550"
+    }
+  ],
+  "silos": [
+    {
+      "id": "A-02",
+      "lat": 48.001111,
+      "lon": -100.454167,
+      "name": "A-02",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-03",
+      "lat": 47.936944,
+      "lon": -100.368889,
+      "name": "A-03",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-04",
+      "lat": 47.933333,
+      "lon": -100.480833,
+      "name": "A-04",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-05",
+      "lat": 47.875,
+      "lon": -100.433056,
+      "name": "A-05",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-06",
+      "lat": 47.834444,
+      "lon": -100.516111,
+      "name": "A-06",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-07",
+      "lat": 47.893611,
+      "lon": -100.583611,
+      "name": "A-07",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-08",
+      "lat": 47.850278,
+      "lon": -100.658889,
+      "name": "A-08",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-09",
+      "lat": 48.009444,
+      "lon": -100.672778,
+      "name": "A-09",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-10",
+      "lat": 48.1025,
+      "lon": -100.6275,
+      "name": "A-10",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "A-11",
+      "lat": 48.035833,
+      "lon": -100.588889,
+      "name": "A-11",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-02",
+      "lat": 48.075833,
+      "lon": -100.840556,
+      "name": "B-02",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-03",
+      "lat": 48.071389,
+      "lon": -100.735556,
+      "name": "B-03",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-04",
+      "lat": 47.992222,
+      "lon": -100.821111,
+      "name": "B-04",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-05",
+      "lat": 47.927222,
+      "lon": -100.820833,
+      "name": "B-05",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-06",
+      "lat": 47.861389,
+      "lon": -100.798611,
+      "name": "B-06",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-07",
+      "lat": 47.831389,
+      "lon": -100.926944,
+      "name": "B-07",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-08",
+      "lat": 47.886944,
+      "lon": -101.081111,
+      "name": "B-08",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-09",
+      "lat": 47.950833,
+      "lon": -101.073333,
+      "name": "B-09",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-10",
+      "lat": 47.979444,
+      "lon": -100.980278,
+      "name": "B-10",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "B-11",
+      "lat": 48.039444,
+      "lon": -100.930833,
+      "name": "B-11",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-02",
+      "lat": 47.753333,
+      "lon": -100.909167,
+      "name": "C-02",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-03",
+      "lat": 47.783889,
+      "lon": -100.801389,
+      "name": "C-03",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-04",
+      "lat": 47.681111,
+      "lon": -100.903889,
+      "name": "C-04",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-05",
+      "lat": 47.604444,
+      "lon": -100.871944,
+      "name": "C-05",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-06",
+      "lat": 47.633333,
+      "lon": -100.973611,
+      "name": "C-06",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-07",
+      "lat": 47.590833,
+      "lon": -101.076667,
+      "name": "C-07",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-08",
+      "lat": 47.658056,
+      "lon": -101.076389,
+      "name": "C-08",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-09",
+      "lat": 47.701944,
+      "lon": -101.162778,
+      "name": "C-09",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-10",
+      "lat": 47.758889,
+      "lon": -101.076944,
+      "name": "C-10",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "C-11",
+      "lat": 47.818056,
+      "lon": -101.026944,
+      "name": "C-11",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-02",
+      "lat": 47.915556,
+      "lon": -101.296389,
+      "name": "D-02",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-03",
+      "lat": 47.873889,
+      "lon": -101.209167,
+      "name": "D-03",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-04",
+      "lat": 47.776389,
+      "lon": -101.191667,
+      "name": "D-04",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-05",
+      "lat": 47.663333,
+      "lon": -101.285833,
+      "name": "D-05",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-06",
+      "lat": 47.728889,
+      "lon": -101.290833,
+      "name": "D-06",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-07",
+      "lat": 47.661944,
+      "lon": -101.395,
+      "name": "D-07",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-08",
+      "lat": 47.730278,
+      "lon": -101.420278,
+      "name": "D-08",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-09",
+      "lat": 47.7925,
+      "lon": -101.420556,
+      "name": "D-09",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-10",
+      "lat": 47.860833,
+      "lon": -101.463889,
+      "name": "D-10",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "D-11",
+      "lat": 47.864167,
+      "lon": -101.35,
+      "name": "D-11",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-02",
+      "lat": 47.803333,
+      "lon": -101.523611,
+      "name": "E-02",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-03",
+      "lat": 47.718333,
+      "lon": -101.519167,
+      "name": "E-03",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-04",
+      "lat": 47.640556,
+      "lon": -101.495833,
+      "name": "E-04",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-05",
+      "lat": 47.647778,
+      "lon": -101.597222,
+      "name": "E-05",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-06",
+      "lat": 47.683333,
+      "lon": -101.681389,
+      "name": "E-06",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-07",
+      "lat": 47.645278,
+      "lon": -101.761944,
+      "name": "E-07",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-08",
+      "lat": 47.687222,
+      "lon": -101.837778,
+      "name": "E-08",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-09",
+      "lat": 47.689167,
+      "lon": -101.934722,
+      "name": "E-09",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-10",
+      "lat": 47.747778,
+      "lon": -101.885278,
+      "name": "E-10",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "E-11",
+      "lat": 47.787778,
+      "lon": -101.806389,
+      "name": "E-11",
+      "status": "Active (740th MS)"
+    },
+    {
+      "id": "F-02",
+      "lat": 47.965278,
+      "lon": -101.676944,
+      "name": "F-02",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-03",
+      "lat": 47.979444,
+      "lon": -101.576389,
+      "name": "F-03",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-04",
+      "lat": 47.921667,
+      "lon": -101.521667,
+      "name": "F-04",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-05",
+      "lat": 47.861111,
+      "lon": -101.586389,
+      "name": "F-05",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-06",
+      "lat": 47.861111,
+      "lon": -101.761944,
+      "name": "F-06",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-07",
+      "lat": 47.834167,
+      "lon": -101.88,
+      "name": "F-07",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-08",
+      "lat": 47.891667,
+      "lon": -101.948333,
+      "name": "F-08",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-09",
+      "lat": 47.918611,
+      "lon": -101.844722,
+      "name": "F-09",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-10",
+      "lat": 47.979444,
+      "lon": -101.896944,
+      "name": "F-10",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "F-11",
+      "lat": 47.976389,
+      "lon": -101.792222,
+      "name": "F-11",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-02",
+      "lat": 48.183333,
+      "lon": -101.9475,
+      "name": "G-02",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-03",
+      "lat": 48.119167,
+      "lon": -101.858889,
+      "name": "G-03",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-04",
+      "lat": 48.053056,
+      "lon": -101.742778,
+      "name": "G-04",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-05",
+      "lat": 48.050833,
+      "lon": -101.854722,
+      "name": "G-05",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-06",
+      "lat": 48.043056,
+      "lon": -101.963889,
+      "name": "G-06",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-07",
+      "lat": 48.054167,
+      "lon": -102.071944,
+      "name": "G-07",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-08",
+      "lat": 48.123056,
+      "lon": -102.074722,
+      "name": "G-08",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-09",
+      "lat": 48.137778,
+      "lon": -102.177222,
+      "name": "G-09",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-10",
+      "lat": 48.201389,
+      "lon": -102.225833,
+      "name": "G-10",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "G-11",
+      "lat": 48.200278,
+      "lon": -102.074722,
+      "name": "G-11",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-02",
+      "lat": 48.060278,
+      "lon": -102.178333,
+      "name": "H-02",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-03",
+      "lat": 47.993056,
+      "lon": -102.126944,
+      "name": "H-03",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-04",
+      "lat": 47.976667,
+      "lon": -101.996667,
+      "name": "H-04",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-05",
+      "lat": 47.889722,
+      "lon": -102.040556,
+      "name": "H-05",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-06",
+      "lat": 47.922222,
+      "lon": -102.130833,
+      "name": "H-06",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-07",
+      "lat": 47.853611,
+      "lon": -102.126667,
+      "name": "H-07",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-08",
+      "lat": 47.888611,
+      "lon": -102.216389,
+      "name": "H-08",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-09",
+      "lat": 47.976389,
+      "lon": -102.446667,
+      "name": "H-09",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-10",
+      "lat": 47.980278,
+      "lon": -102.341111,
+      "name": "H-10",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "H-11",
+      "lat": 48.096389,
+      "lon": -102.276389,
+      "name": "H-11",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-02",
+      "lat": 48.371389,
+      "lon": -102.173333,
+      "name": "I-02",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-03",
+      "lat": 48.272222,
+      "lon": -102.222778,
+      "name": "I-03",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-04",
+      "lat": 48.208056,
+      "lon": -102.355278,
+      "name": "I-04",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-05",
+      "lat": 48.279444,
+      "lon": -102.376944,
+      "name": "I-05",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-06",
+      "lat": 48.232778,
+      "lon": -102.462778,
+      "name": "I-06",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-07",
+      "lat": 48.311389,
+      "lon": -102.499722,
+      "name": "I-07",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-08",
+      "lat": 48.325556,
+      "lon": -102.602222,
+      "name": "I-08",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-09",
+      "lat": 48.384444,
+      "lon": -102.401667,
+      "name": "I-09",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-10",
+      "lat": 48.417222,
+      "lon": -102.466389,
+      "name": "I-10",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "I-11",
+      "lat": 48.4575,
+      "lon": -102.409722,
+      "name": "I-11",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-02",
+      "lat": 48.455556,
+      "lon": -101.819722,
+      "name": "J-02",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-03",
+      "lat": 48.389444,
+      "lon": -101.731944,
+      "name": "J-03",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-04",
+      "lat": 48.325833,
+      "lon": -101.769444,
+      "name": "J-04",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-05",
+      "lat": 48.347778,
+      "lon": -101.876389,
+      "name": "J-05",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-06",
+      "lat": 48.286111,
+      "lon": -101.942222,
+      "name": "J-06",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-07",
+      "lat": 48.354722,
+      "lon": -101.973889,
+      "name": "J-07",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-08",
+      "lat": 48.289167,
+      "lon": -102.071667,
+      "name": "J-08",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-09",
+      "lat": 48.360556,
+      "lon": -102.071667,
+      "name": "J-09",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-10",
+      "lat": 48.419722,
+      "lon": -102.018333,
+      "name": "J-10",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "J-11",
+      "lat": 48.491944,
+      "lon": -101.906389,
+      "name": "J-11",
+      "status": "Active (741st MS)"
+    },
+    {
+      "id": "K-02",
+      "lat": 48.692222,
+      "lon": -102.123333,
+      "name": "K-02",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-03",
+      "lat": 48.619722,
+      "lon": -102.106667,
+      "name": "K-03",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-04",
+      "lat": 48.558611,
+      "lon": -102.015,
+      "name": "K-04",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-05",
+      "lat": 48.487222,
+      "lon": -102.018611,
+      "name": "K-05",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-06",
+      "lat": 48.4475,
+      "lon": -102.104722,
+      "name": "K-06",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-07",
+      "lat": 48.466667,
+      "lon": -102.210556,
+      "name": "K-07",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-08",
+      "lat": 48.545,
+      "lon": -102.279167,
+      "name": "K-08",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-09",
+      "lat": 48.544444,
+      "lon": -102.410278,
+      "name": "K-09",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-10",
+      "lat": 48.6175,
+      "lon": -102.336667,
+      "name": "K-10",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "K-11",
+      "lat": 48.617778,
+      "lon": -102.208889,
+      "name": "K-11",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-02",
+      "lat": 48.930833,
+      "lon": -102.241111,
+      "name": "L-02",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-03",
+      "lat": 48.859167,
+      "lon": -102.2375,
+      "name": "L-03",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-04",
+      "lat": 48.808611,
+      "lon": -102.160556,
+      "name": "L-04",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-05",
+      "lat": 48.762222,
+      "lon": -102.074722,
+      "name": "L-05",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-06",
+      "lat": 48.735833,
+      "lon": -102.203889,
+      "name": "L-06",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-07",
+      "lat": 48.736944,
+      "lon": -102.329444,
+      "name": "L-07",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-08",
+      "lat": 48.760556,
+      "lon": -102.438333,
+      "name": "L-08",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-09",
+      "lat": 48.820833,
+      "lon": -102.369444,
+      "name": "L-09",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-10",
+      "lat": 48.895556,
+      "lon": -102.439444,
+      "name": "L-10",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "L-11",
+      "lat": 48.892778,
+      "lon": -102.3325,
+      "name": "L-11",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-02",
+      "lat": 48.745,
+      "lon": -101.825833,
+      "name": "M-02",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-03",
+      "lat": 48.649444,
+      "lon": -101.713611,
+      "name": "M-03",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-04",
+      "lat": 48.5775,
+      "lon": -101.710278,
+      "name": "M-04",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-05",
+      "lat": 48.619722,
+      "lon": -101.8125,
+      "name": "M-05",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-06",
+      "lat": 48.504167,
+      "lon": -101.740278,
+      "name": "M-06",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-07",
+      "lat": 48.549444,
+      "lon": -101.844167,
+      "name": "M-07",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-08",
+      "lat": 48.619722,
+      "lon": -101.948333,
+      "name": "M-08",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-09",
+      "lat": 48.677778,
+      "lon": -102.012778,
+      "name": "M-09",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-10",
+      "lat": 48.745833,
+      "lon": -101.975833,
+      "name": "M-10",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "M-11",
+      "lat": 48.805833,
+      "lon": -101.913333,
+      "name": "M-11",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-02",
+      "lat": 48.888611,
+      "lon": -101.564167,
+      "name": "N-02",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-03",
+      "lat": 48.826944,
+      "lon": -101.519722,
+      "name": "N-03",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-04",
+      "lat": 48.765,
+      "lon": -101.471111,
+      "name": "N-04",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-05",
+      "lat": 48.692222,
+      "lon": -101.410556,
+      "name": "N-05",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-06",
+      "lat": 48.703056,
+      "lon": -101.518056,
+      "name": "N-06",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-07",
+      "lat": 48.622222,
+      "lon": -101.601667,
+      "name": "N-07",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-08",
+      "lat": 48.691944,
+      "lon": -101.630556,
+      "name": "N-08",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-09",
+      "lat": 48.765,
+      "lon": -101.71,
+      "name": "N-09",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-10",
+      "lat": 48.818333,
+      "lon": -101.779444,
+      "name": "N-10",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "N-11",
+      "lat": 48.825556,
+      "lon": -101.629722,
+      "name": "N-11",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-02",
+      "lat": 48.966944,
+      "lon": -101.26,
+      "name": "O-02",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-03",
+      "lat": 48.870278,
+      "lon": -101.211111,
+      "name": "O-03",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-04",
+      "lat": 48.794167,
+      "lon": -101.144444,
+      "name": "O-04",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-05",
+      "lat": 48.761667,
+      "lon": -101.237222,
+      "name": "O-05",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-06",
+      "lat": 48.698889,
+      "lon": -101.301389,
+      "name": "O-06",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-07",
+      "lat": 48.761944,
+      "lon": -101.348333,
+      "name": "O-07",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-08",
+      "lat": 48.824444,
+      "lon": -101.388611,
+      "name": "O-08",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-09",
+      "lat": 48.890556,
+      "lon": -101.429722,
+      "name": "O-09",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-10",
+      "lat": 48.948333,
+      "lon": -101.366944,
+      "name": "O-10",
+      "status": "Active (742nd MS)"
+    },
+    {
+      "id": "O-11",
+      "lat": 48.8925,
+      "lon": -101.306944,
+      "name": "O-11",
+      "status": "Active (742nd MS)"
+    }
+  ]
+}
