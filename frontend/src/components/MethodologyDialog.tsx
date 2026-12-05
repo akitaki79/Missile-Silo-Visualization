@@ -1,4 +1,5 @@
 import { BookOpen } from 'lucide-react'
+import { RefLink } from '@/components/RefLink'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -29,20 +30,26 @@ export function MethodologyDialog() {
       </Tooltip>
       <DialogContent className="grid max-h-[85dvh] grid-rows-[auto_1fr] gap-0 p-0 sm:max-w-2xl">
         <DialogHeader className="border-b p-6 pb-4">
-          <p className="eyebrow">About</p>
           <DialogTitle className="text-xl font-bold tracking-tight">Methodology</DialogTitle>
           <DialogDescription>
-            How the simulator models a counterforce strike, following Davis &amp; Schilling (1973)
-            and Lawrence (2026).
+            How the simulator models a counterforce strike, following{' '}
+            <RefLink cite="davisSchilling1973" /> and <RefLink cite="lawrence2026" />.
           </DialogDescription>
         </DialogHeader>
-        <ScrollArea className="min-h-0">
+        <ScrollArea
+          className="min-h-0"
+          viewportProps={{
+            tabIndex: 0,
+            'aria-label': 'Methodology',
+            className: 'focus-visible:ring-inset',
+          }}
+        >
           <div className="grid gap-5 p-6 text-sm leading-relaxed">
             <p className="rounded-md bg-maroon/8 p-3 text-maroon">
               <strong>This tool illustrates uncertainty. It does not predict real outcomes.</strong>{' '}
-              Following Lawrence (2026), its purpose is to show how much the result of a strike
-              depends on assumptions and on chance, not to forecast what an actual attack would
-              achieve.
+              Following <RefLink cite="lawrence2026" />, its purpose is to show how much the result
+              of a strike depends on assumptions and on chance, not to forecast what an actual
+              attack would achieve.
             </p>
 
             <Section title="Accuracy: the CEP">
@@ -130,11 +137,9 @@ export function MethodologyDialog() {
             </Section>
 
             <Section title="Monte Carlo trials">
-              One animated run is a single draw. &ldquo;Run N trials&rdquo; repeats the whole
-              campaign many times, each with its own random seed derived from yours, and reports the
-              mean ± standard deviation of surviving silos, the range, and a histogram, as Lawrence
-              does. Surviving warheads = surviving silos × warheads per silo (default 3 for Chinese
-              silos, per Lawrence Table 2 and the DoD estimate).
+              One animated run is a single draw. &ldquo;Run trials&rdquo; repeats the whole campaign
+              many times, each with its own random seed derived from yours, and reports the mean ±
+              standard deviation of surviving silos, the range, and a histogram, as Lawrence does.
             </Section>
 
             <Section title="Not modelled yet">
@@ -155,14 +160,25 @@ export function MethodologyDialog() {
 
             <Section title="Data">
               Silo coordinates marked <strong>Placeholder data</strong> are unverified. Don&apos;t
-              treat them as confirmed silo locations. Each base&apos;s source is listed in the Data
-              sources card.
+              treat them as confirmed silo locations. Each silo field&apos;s source opens from View
+              source under the silo field picker.
             </Section>
 
             <Section title="References">
               <ul className="ml-4 list-disc space-y-1">
                 {Object.values(REFERENCES).map((r) => (
-                  <li key={r.short}>{r.full}</li>
+                  <li key={r.short}>
+                    {r.full}{' '}
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="break-all text-primary underline underline-offset-2"
+                    >
+                      {r.url.replace('https://', '')}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
                 ))}
               </ul>
             </Section>

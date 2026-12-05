@@ -1,0 +1,577 @@
+{
+  "id": "hanggin-banner",
+  "name": "Hanggin Banner",
+  "country": "China",
+  "countryCode": "CN",
+  "location": "Ordos, Inner Mongolia",
+  "dataStatus": "published",
+  "source": "Open-source satellite-imagery dataset by Kate Kohn (FAS), published on Tableau Public as 'Ordos Missile Silo Field'; view snapshot dated 2021-11-26.",
+  "sources": [
+    {
+      "label": "Kate Kohn (FAS), Tableau Public: Ordos (Hanggin Banner) Missile Silo Field",
+      "url": "https://public.tableau.com/app/profile/kate.kohn/viz/OrdosMissileSiloField/Dashboard1"
+    }
+  ],
+  "silos": [
+    {
+      "id": "H001",
+      "lat": 40.26553,
+      "lon": 108.16284,
+      "name": "1",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H002",
+      "lat": 40.25041,
+      "lon": 108.10279,
+      "name": "2",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H003",
+      "lat": 40.24649,
+      "lon": 108.13958,
+      "name": "3",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H004",
+      "lat": 40.24216,
+      "lon": 108.178919,
+      "name": "4",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H006",
+      "lat": 40.224841,
+      "lon": 108.236217,
+      "name": "6",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H007",
+      "lat": 40.2326,
+      "lon": 108.073821,
+      "name": "7",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H008",
+      "lat": 40.22944,
+      "lon": 108.114929,
+      "name": "8",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H009",
+      "lat": 40.22536,
+      "lon": 108.150309,
+      "name": "9",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H010",
+      "lat": 40.21272,
+      "lon": 108.18631,
+      "name": "10",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H011",
+      "lat": 40.20195,
+      "lon": 108.21584,
+      "name": "11",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H012",
+      "lat": 40.20317,
+      "lon": 108.250018,
+      "name": "12",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H013",
+      "lat": 40.20938,
+      "lon": 108.08989,
+      "name": "13",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H014",
+      "lat": 40.20587,
+      "lon": 108.1216,
+      "name": "14",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H015",
+      "lat": 40.18835,
+      "lon": 108.189751,
+      "name": "15",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H016",
+      "lat": 40.179195,
+      "lon": 108.223722,
+      "name": "16",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H017",
+      "lat": 40.17669,
+      "lon": 108.26626,
+      "name": "17",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H018",
+      "lat": 40.16534,
+      "lon": 108.29377,
+      "name": "18",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H019",
+      "lat": 40.19943,
+      "lon": 108.02862,
+      "name": "19",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H020",
+      "lat": 40.17766,
+      "lon": 108.09769,
+      "name": "20",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H021",
+      "lat": 40.17436,
+      "lon": 108.1321,
+      "name": "21",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H022",
+      "lat": 40.16729,
+      "lon": 108.163479,
+      "name": "22",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H023",
+      "lat": 40.15372,
+      "lon": 108.22194,
+      "name": "23",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H024",
+      "lat": 40.1523,
+      "lon": 108.263326,
+      "name": "24",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H025",
+      "lat": 40.171541,
+      "lon": 108.035957,
+      "name": "25",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H026",
+      "lat": 40.16652,
+      "lon": 108.0713,
+      "name": "26",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H027",
+      "lat": 40.15405,
+      "lon": 108.1047,
+      "name": "27",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H028",
+      "lat": 40.146011,
+      "lon": 108.139275,
+      "name": "28",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H030",
+      "lat": 40.13985,
+      "lon": 108.17664,
+      "name": "30",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H031",
+      "lat": 40.13253,
+      "lon": 107.98704,
+      "name": "31",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H032",
+      "lat": 40.12347,
+      "lon": 108.01588,
+      "name": "32",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H033",
+      "lat": 40.0839,
+      "lon": 108.13077,
+      "name": "33",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H034",
+      "lat": 40.07006,
+      "lon": 108.17158,
+      "name": "34",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H035",
+      "lat": 40.06953,
+      "lon": 108.201529,
+      "name": "35",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H036",
+      "lat": 40.042071,
+      "lon": 108.27031,
+      "name": "36",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H037",
+      "lat": 40.10543,
+      "lon": 107.991229,
+      "name": "37",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H038",
+      "lat": 40.08926,
+      "lon": 108.05635,
+      "name": "38",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H039",
+      "lat": 40.059223,
+      "lon": 108.109224,
+      "name": "39",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H040",
+      "lat": 40.04484,
+      "lon": 108.183,
+      "name": "40",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H041",
+      "lat": 40.039131,
+      "lon": 108.215303,
+      "name": "41",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H042",
+      "lat": 40.07752,
+      "lon": 108.00439,
+      "name": "42",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H043",
+      "lat": 40.071381,
+      "lon": 108.037092,
+      "name": "43",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H044",
+      "lat": 40.021473,
+      "lon": 108.246925,
+      "name": "44",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H045",
+      "lat": 40.04365,
+      "lon": 108.05064,
+      "name": "45",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H046",
+      "lat": 40.03192,
+      "lon": 108.11883,
+      "name": "46",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H047",
+      "lat": 40.014643,
+      "lon": 108.14786,
+      "name": "47",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H048",
+      "lat": 39.99629,
+      "lon": 108.16476,
+      "name": "48",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H049",
+      "lat": 39.9941,
+      "lon": 108.198034,
+      "name": "49",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H050",
+      "lat": 40.007732,
+      "lon": 108.11994,
+      "name": "50",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H051",
+      "lat": 39.976601,
+      "lon": 108.127842,
+      "name": "51",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H052",
+      "lat": 39.970833,
+      "lon": 108.157489,
+      "name": "52",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H053",
+      "lat": 40.01535,
+      "lon": 108.21675,
+      "name": "53",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H054",
+      "lat": 40.01996,
+      "lon": 108.17794,
+      "name": "54",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H055",
+      "lat": 40.04695,
+      "lon": 108.14175,
+      "name": "55",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H056",
+      "lat": 40.01345,
+      "lon": 108.08891,
+      "name": "56",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H057",
+      "lat": 40.01969,
+      "lon": 108.05801,
+      "name": "57",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H058",
+      "lat": 40.149138,
+      "lon": 108.051965,
+      "name": "58",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H059",
+      "lat": 40.10986,
+      "lon": 108.09341,
+      "name": "59",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H060",
+      "lat": 40.10607,
+      "lon": 108.12562,
+      "name": "60",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H061",
+      "lat": 40.09737,
+      "lon": 108.15863,
+      "name": "61",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H062",
+      "lat": 40.08085,
+      "lon": 108.22706,
+      "name": "62",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H063",
+      "lat": 40.040856,
+      "lon": 108.080027,
+      "name": "63",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H064",
+      "lat": 40.09526,
+      "lon": 108.02508,
+      "name": "64",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H065",
+      "lat": 40.09273,
+      "lon": 108.19363,
+      "name": "65",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H066",
+      "lat": 40.21846,
+      "lon": 108.28033,
+      "name": "66",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H067",
+      "lat": 40.08812,
+      "lon": 108.10023,
+      "name": "67",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H068",
+      "lat": 40.11827,
+      "lon": 108.05723,
+      "name": "68",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H069",
+      "lat": 40.14832,
+      "lon": 108.01984,
+      "name": "69",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H070",
+      "lat": 40.20461,
+      "lon": 108.05956,
+      "name": "70",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H071",
+      "lat": 40.18676,
+      "lon": 108.00015,
+      "name": "71",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H072",
+      "lat": 40.18553,
+      "lon": 107.96522,
+      "name": "72",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H073",
+      "lat": 40.19071,
+      "lon": 107.93672,
+      "name": "73",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H074",
+      "lat": 40.16614,
+      "lon": 107.93105,
+      "name": "74",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H075",
+      "lat": 40.1383,
+      "lon": 107.95726,
+      "name": "75",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H076",
+      "lat": 40.09388,
+      "lon": 107.94185,
+      "name": "76",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H077",
+      "lat": 40.08781,
+      "lon": 107.97211,
+      "name": "77",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H078",
+      "lat": 40.11411,
+      "lon": 107.95964,
+      "name": "78",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H079",
+      "lat": 40.12147,
+      "lon": 107.93033,
+      "name": "79",
+      "status": "First sign of construction"
+    },
+    {
+      "id": "H080",
+      "lat": 39.99301,
+      "lon": 108.0749,
+      "name": "80",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H081",
+      "lat": 39.98893,
+      "lon": 108.10297,
+      "name": "81",
+      "status": "Structure up (round dome)"
+    },
+    {
+      "id": "H082",
+      "lat": 39.96434,
+      "lon": 108.08872,
+      "name": "82",
+      "status": "First sign of construction"
+    }
+  ]
+}

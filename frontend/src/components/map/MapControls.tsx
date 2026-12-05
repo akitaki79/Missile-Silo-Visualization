@@ -1,5 +1,5 @@
-import { LocateFixed, Minus, Navigation2, Plus, type LucideIcon } from 'lucide-react'
-import type { CSSProperties, RefObject } from 'react'
+import { Eye, LocateFixed, Minus, Plus, type LucideIcon } from 'lucide-react'
+import type { CSSProperties, ReactNode, RefObject } from 'react'
 import type { MapRef } from 'react-map-gl/maplibre'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -9,25 +9,45 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 interface MapControlsProps {
   mapRef: RefObject<MapRef | null>
   onFit: () => void
+  /** False when the view already frames the base (or there's no base). */
   canFit: boolean
-  /** Current map bearing in degrees, so the compass needle points north. */
-  bearing: number
+  canZoomIn: boolean
+  canZoomOut: boolean
+  /** Extra controls below a divider (the Map layers button). */
+  children?: ReactNode
 }
 
-/** Zoom, compass (reset north), and fit-to-base, built from shadcn Buttons. */
-export function MapControls({ mapRef, onFit, canFit, bearing }: MapControlsProps) {
+/** Zoom, fit-to-base and Display, built from shadcn Buttons. The map is always north-up. */
+export function MapControls({
+  mapRef,
+  onFit,
+  canFit,
+  canZoomIn,
+  canZoomOut,
+  children,
+}: MapControlsProps) {
   return (
     <Card size="sm" className="absolute top-3 right-3 z-10 gap-0 p-1 shadow-md">
-      <ControlButton icon={Plus} label="Zoom in" onClick={() => mapRef.current?.zoomIn()} />
-      <ControlButton icon={Minus} label="Zoom out" onClick={() => mapRef.current?.zoomOut()} />
-      <Separator className="my-1" />
       <ControlButton
-        icon={Navigation2}
-        label="Reset north"
-        iconStyle={{ transform: `rotate(${-bearing}deg)` }}
-        onClick={() => mapRef.current?.resetNorthPitch()}
+        icon={Plus}
+        label="Zoom in"
+        onClick={() => mapRef.current?.zoomIn()}
+        disabled={!canZoomIn}
       />
+      <ControlButton
+        icon={Minus}
+        label="Zoom out"
+        onClick={() => mapRef.current?.zoomOut()}
+        disabled={!canZoomOut}
+      />
+      <Separator className="my-1" />
       <ControlButton icon={LocateFixed} label="Fit to base" onClick={onFit} disabled={!canFit} />
+      {children && (
+        <>
+          <Separator className="my-1" />
+          {children}
+        </>
+      )}
     </Card>
   )
 }
@@ -52,7 +72,8 @@ function ControlButton({
           variant="ghost"
           size="icon-sm"
           onClick={onClick}
-          disabled={disabled}
+          // Soft: these disable themselves when used; focus must stay on the control.
+          softDisabled={disabled}
           aria-label={label}
         >
           <Icon style={iconStyle} className="transition-transform" />
@@ -61,4 +82,9 @@ function ControlButton({
       <TooltipContent side="left">{label}</TooltipContent>
     </Tooltip>
   )
+}
+
+/** Opens the Display settings in the controls panel (basemap, projection, overlays). */
+export function DisplayButton({ onClick }: { onClick: () => void }) {
+  return <ControlButton icon={Eye} label="Display settings" onClick={onClick} />
 }

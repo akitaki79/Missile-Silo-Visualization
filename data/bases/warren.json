@@ -1,0 +1,1067 @@
+{
+  "id": "warren",
+  "name": "F.E. Warren AFB",
+  "country": "United States",
+  "countryCode": "US",
+  "location": "Wyoming, Nebraska, Colorado (90th Missile Wing)",
+  "dataStatus": "published",
+  "source": "Launch-facility coordinates from Wikipedia (revision 1284682964), which cites a public launch-site listing; active squadrons only (319th, 320th, 321st MS). The former Peacekeeper silos of the inactive 400th MS are omitted.",
+  "sources": [
+    {
+      "label": "Wikipedia: 90th Missile Wing LGM-30 Minuteman Missile Launch Sites",
+      "url": "https://en.wikipedia.org/w/index.php?title=90th_Missile_Wing_LGM-30_Minuteman_Missile_Launch_Sites&oldid=1284682964"
+    }
+  ],
+  "silos": [
+    {
+      "id": "A-02",
+      "lat": 41.4175,
+      "lon": -104.194722,
+      "name": "A-02",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-03",
+      "lat": 41.388056,
+      "lon": -104.078333,
+      "name": "A-03",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-04",
+      "lat": 41.317778,
+      "lon": -104.174722,
+      "name": "A-04",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-05",
+      "lat": 41.303056,
+      "lon": -104.079167,
+      "name": "A-05",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-06",
+      "lat": 41.2425,
+      "lon": -104.251944,
+      "name": "A-06",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-07",
+      "lat": 41.173611,
+      "lon": -104.301389,
+      "name": "A-07",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-08",
+      "lat": 41.215278,
+      "lon": -104.389444,
+      "name": "A-08",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-09",
+      "lat": 41.29,
+      "lon": -104.347778,
+      "name": "A-09",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-10",
+      "lat": 41.36,
+      "lon": -104.35,
+      "name": "A-10",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "A-11",
+      "lat": 41.419444,
+      "lon": -104.284444,
+      "name": "A-11",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-02",
+      "lat": 41.638889,
+      "lon": -103.945278,
+      "name": "B-02",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-03",
+      "lat": 41.638889,
+      "lon": -103.843056,
+      "name": "B-03",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-04",
+      "lat": 41.535556,
+      "lon": -103.906667,
+      "name": "B-04",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-05",
+      "lat": 41.4725,
+      "lon": -103.888056,
+      "name": "B-05",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-06",
+      "lat": 41.421111,
+      "lon": -103.977222,
+      "name": "B-06",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-07",
+      "lat": 41.439167,
+      "lon": -104.090833,
+      "name": "B-07",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-08",
+      "lat": 41.503333,
+      "lon": -104.126111,
+      "name": "B-08",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-09",
+      "lat": 41.659167,
+      "lon": -104.241944,
+      "name": "B-09",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-10",
+      "lat": 41.629167,
+      "lon": -104.131944,
+      "name": "B-10",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "B-11",
+      "lat": 41.638611,
+      "lon": -104.054444,
+      "name": "B-11",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-02",
+      "lat": 41.682778,
+      "lon": -103.675278,
+      "name": "C-02",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-03",
+      "lat": 41.646389,
+      "lon": -103.520278,
+      "name": "C-03",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-04",
+      "lat": 41.582222,
+      "lon": -103.553333,
+      "name": "C-04",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-05",
+      "lat": 41.511667,
+      "lon": -103.494444,
+      "name": "C-05",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-06",
+      "lat": 41.465,
+      "lon": -103.427222,
+      "name": "C-06",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-07",
+      "lat": 41.482778,
+      "lon": -103.581389,
+      "name": "C-07",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-08",
+      "lat": 41.516389,
+      "lon": -103.656389,
+      "name": "C-08",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-09",
+      "lat": 41.486111,
+      "lon": -103.791389,
+      "name": "C-09",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-10",
+      "lat": 41.581111,
+      "lon": -103.803056,
+      "name": "C-10",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "C-11",
+      "lat": 41.639167,
+      "lon": -103.751389,
+      "name": "C-11",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-02",
+      "lat": 41.423611,
+      "lon": -103.771111,
+      "name": "D-02",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-03",
+      "lat": 41.437778,
+      "lon": -103.661111,
+      "name": "D-03",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-04",
+      "lat": 41.362778,
+      "lon": -103.660556,
+      "name": "D-04",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-05",
+      "lat": 41.294722,
+      "lon": -103.661389,
+      "name": "D-05",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-06",
+      "lat": 41.266944,
+      "lon": -103.776389,
+      "name": "D-06",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-07",
+      "lat": 41.257778,
+      "lon": -103.893889,
+      "name": "D-07",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-08",
+      "lat": 41.278889,
+      "lon": -103.977778,
+      "name": "D-08",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-09",
+      "lat": 41.323056,
+      "lon": -103.893889,
+      "name": "D-09",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-10",
+      "lat": 41.342778,
+      "lon": -103.986389,
+      "name": "D-10",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "D-11",
+      "lat": 41.388611,
+      "lon": -103.893889,
+      "name": "D-11",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-02",
+      "lat": 41.175278,
+      "lon": -103.932222,
+      "name": "E-02",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-03",
+      "lat": 41.176389,
+      "lon": -103.839167,
+      "name": "E-03",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-04",
+      "lat": 41.103889,
+      "lon": -103.893889,
+      "name": "E-04",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-05",
+      "lat": 41.069167,
+      "lon": -103.814722,
+      "name": "E-05",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-06",
+      "lat": 41.038333,
+      "lon": -103.895278,
+      "name": "E-06",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-07",
+      "lat": 41.033611,
+      "lon": -103.986944,
+      "name": "E-07",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-08",
+      "lat": 41.003611,
+      "lon": -104.065556,
+      "name": "E-08",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-09",
+      "lat": 41.07,
+      "lon": -104.068333,
+      "name": "E-09",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-10",
+      "lat": 41.086389,
+      "lon": -104.183889,
+      "name": "E-10",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "E-11",
+      "lat": 41.1375,
+      "lon": -104.061111,
+      "name": "E-11",
+      "status": "Active (319th MS)"
+    },
+    {
+      "id": "F-02",
+      "lat": 41.401944,
+      "lon": -103.385833,
+      "name": "F-02",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-03",
+      "lat": 41.3375,
+      "lon": -103.339722,
+      "name": "F-03",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-04",
+      "lat": 41.321944,
+      "lon": -103.242778,
+      "name": "F-04",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-05",
+      "lat": 41.252222,
+      "lon": -103.261667,
+      "name": "F-05",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-06",
+      "lat": 41.280556,
+      "lon": -103.394722,
+      "name": "F-06",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-07",
+      "lat": 41.195,
+      "lon": -103.322222,
+      "name": "F-07",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-08",
+      "lat": 41.291389,
+      "lon": -103.479167,
+      "name": "F-08",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-09",
+      "lat": 41.263333,
+      "lon": -103.586944,
+      "name": "F-09",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-10",
+      "lat": 41.331389,
+      "lon": -103.584722,
+      "name": "F-10",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "F-11",
+      "lat": 41.406944,
+      "lon": -103.572222,
+      "name": "F-11",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-02",
+      "lat": 41.288056,
+      "lon": -103.083056,
+      "name": "G-02",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-03",
+      "lat": 41.353333,
+      "lon": -103.039167,
+      "name": "G-03",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-04",
+      "lat": 41.291389,
+      "lon": -102.996944,
+      "name": "G-04",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-05",
+      "lat": 41.223889,
+      "lon": -102.994167,
+      "name": "G-05",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-06",
+      "lat": 41.179167,
+      "lon": -102.914444,
+      "name": "G-06",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-07",
+      "lat": 41.093611,
+      "lon": -103.030833,
+      "name": "G-07",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-08",
+      "lat": 41.1475,
+      "lon": -103.109167,
+      "name": "G-08",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-09",
+      "lat": 41.177222,
+      "lon": -103.220833,
+      "name": "G-09",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-10",
+      "lat": 41.278056,
+      "lon": -103.168333,
+      "name": "G-10",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "G-11",
+      "lat": 41.352778,
+      "lon": -103.128611,
+      "name": "G-11",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-02",
+      "lat": 41.365556,
+      "lon": -102.751389,
+      "name": "H-02",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-03",
+      "lat": 41.310556,
+      "lon": -102.687778,
+      "name": "H-03",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-04",
+      "lat": 41.235278,
+      "lon": -102.668611,
+      "name": "H-04",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-05",
+      "lat": 41.266111,
+      "lon": -102.780833,
+      "name": "H-05",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-06",
+      "lat": 41.186111,
+      "lon": -102.723333,
+      "name": "H-06",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-07",
+      "lat": 41.208056,
+      "lon": -102.818889,
+      "name": "H-07",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-08",
+      "lat": 41.250556,
+      "lon": -102.913611,
+      "name": "H-08",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-09",
+      "lat": 41.323889,
+      "lon": -102.916667,
+      "name": "H-09",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-10",
+      "lat": 41.394167,
+      "lon": -102.961389,
+      "name": "H-10",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "H-11",
+      "lat": 41.396389,
+      "lon": -102.869444,
+      "name": "H-11",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-02",
+      "lat": 41.106667,
+      "lon": -102.831667,
+      "name": "I-02",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-03",
+      "lat": 41.121667,
+      "lon": -102.726111,
+      "name": "I-03",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-04",
+      "lat": 41.048889,
+      "lon": -102.773889,
+      "name": "I-04",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-05",
+      "lat": 41.048889,
+      "lon": -102.688889,
+      "name": "I-05",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-06",
+      "lat": 40.979722,
+      "lon": -102.813056,
+      "name": "I-06",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-07",
+      "lat": 40.980833,
+      "lon": -102.905833,
+      "name": "I-07",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-08",
+      "lat": 40.971389,
+      "lon": -103.001667,
+      "name": "I-08",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-09",
+      "lat": 41.026944,
+      "lon": -103.058333,
+      "name": "I-09",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-10",
+      "lat": 41.040556,
+      "lon": -102.966667,
+      "name": "I-10",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "I-11",
+      "lat": 41.100833,
+      "lon": -102.9175,
+      "name": "I-11",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-02",
+      "lat": 41.046667,
+      "lon": -103.155,
+      "name": "J-02",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-03",
+      "lat": 40.943056,
+      "lon": -103.113889,
+      "name": "J-03",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-04",
+      "lat": 40.871389,
+      "lon": -103.113611,
+      "name": "J-04",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-05",
+      "lat": 40.877778,
+      "lon": -103.227778,
+      "name": "J-05",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-06",
+      "lat": 40.8925,
+      "lon": -103.342222,
+      "name": "J-06",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-07",
+      "lat": 40.95,
+      "lon": -103.284167,
+      "name": "J-07",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-08",
+      "lat": 40.963333,
+      "lon": -103.381111,
+      "name": "J-08",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-09",
+      "lat": 41.020556,
+      "lon": -103.276667,
+      "name": "J-09",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-10",
+      "lat": 41.078611,
+      "lon": -103.316667,
+      "name": "J-10",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "J-11",
+      "lat": 41.090278,
+      "lon": -103.228333,
+      "name": "J-11",
+      "status": "Active (320th MS)"
+    },
+    {
+      "id": "K-02",
+      "lat": 41.177778,
+      "lon": -103.413056,
+      "name": "K-02",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-03",
+      "lat": 41.107778,
+      "lon": -103.396389,
+      "name": "K-03",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-04",
+      "lat": 41.039444,
+      "lon": -103.402778,
+      "name": "K-04",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-05",
+      "lat": 41.061111,
+      "lon": -103.488333,
+      "name": "K-05",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-06",
+      "lat": 41.077222,
+      "lon": -103.595833,
+      "name": "K-06",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-07",
+      "lat": 41.061111,
+      "lon": -103.7025,
+      "name": "K-07",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-08",
+      "lat": 41.121111,
+      "lon": -103.664444,
+      "name": "K-08",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-09",
+      "lat": 41.134722,
+      "lon": -103.760833,
+      "name": "K-09",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-10",
+      "lat": 41.190833,
+      "lon": -103.585278,
+      "name": "K-10",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "K-11",
+      "lat": 41.218333,
+      "lon": -103.491667,
+      "name": "K-11",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-02",
+      "lat": 40.992778,
+      "lon": -103.685556,
+      "name": "L-02",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-03",
+      "lat": 40.998889,
+      "lon": -103.593889,
+      "name": "L-03",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-04",
+      "lat": 40.994167,
+      "lon": -103.470556,
+      "name": "L-04",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-05",
+      "lat": 40.927778,
+      "lon": -103.497778,
+      "name": "L-05",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-06",
+      "lat": 40.892222,
+      "lon": -103.574722,
+      "name": "L-06",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-07",
+      "lat": 40.851389,
+      "lon": -103.495833,
+      "name": "L-07",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-08",
+      "lat": 40.855556,
+      "lon": -103.687222,
+      "name": "L-08",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-09",
+      "lat": 40.790556,
+      "lon": -103.689444,
+      "name": "L-09",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-10",
+      "lat": 40.916667,
+      "lon": -103.783611,
+      "name": "L-10",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "L-11",
+      "lat": 40.999167,
+      "lon": -103.781667,
+      "name": "L-11",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-02",
+      "lat": 40.846667,
+      "lon": -103.4025,
+      "name": "M-02",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-03",
+      "lat": 40.779167,
+      "lon": -103.381111,
+      "name": "M-03",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-04",
+      "lat": 40.819444,
+      "lon": -103.2875,
+      "name": "M-04",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-05",
+      "lat": 40.703056,
+      "lon": -103.377778,
+      "name": "M-05",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-06",
+      "lat": 40.609167,
+      "lon": -103.503056,
+      "name": "M-06",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-07",
+      "lat": 40.609444,
+      "lon": -103.594167,
+      "name": "M-07",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-08",
+      "lat": 40.6675,
+      "lon": -103.550556,
+      "name": "M-08",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-09",
+      "lat": 40.746389,
+      "lon": -103.612778,
+      "name": "M-09",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-10",
+      "lat": 40.809444,
+      "lon": -103.612222,
+      "name": "M-10",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "M-11",
+      "lat": 40.783056,
+      "lon": -103.515556,
+      "name": "M-11",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-02",
+      "lat": 40.716667,
+      "lon": -103.770556,
+      "name": "N-02",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-03",
+      "lat": 40.716667,
+      "lon": -103.686667,
+      "name": "N-03",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-04",
+      "lat": 40.641667,
+      "lon": -103.674722,
+      "name": "N-04",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-05",
+      "lat": 40.611944,
+      "lon": -103.762222,
+      "name": "N-05",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-06",
+      "lat": 40.59,
+      "lon": -103.896389,
+      "name": "N-06",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-07",
+      "lat": 40.561667,
+      "lon": -103.973056,
+      "name": "N-07",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-08",
+      "lat": 40.623889,
+      "lon": -103.993056,
+      "name": "N-08",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-09",
+      "lat": 40.68,
+      "lon": -104.058611,
+      "name": "N-09",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-10",
+      "lat": 40.696111,
+      "lon": -103.973056,
+      "name": "N-10",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "N-11",
+      "lat": 40.699167,
+      "lon": -103.854444,
+      "name": "N-11",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-02",
+      "lat": 40.961111,
+      "lon": -103.974444,
+      "name": "O-02",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-03",
+      "lat": 40.965,
+      "lon": -103.874444,
+      "name": "O-03",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-04",
+      "lat": 40.893889,
+      "lon": -103.877222,
+      "name": "O-04",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-05",
+      "lat": 40.841667,
+      "lon": -103.805,
+      "name": "O-05",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-06",
+      "lat": 40.784167,
+      "lon": -103.858889,
+      "name": "O-06",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-07",
+      "lat": 40.788056,
+      "lon": -103.971944,
+      "name": "O-07",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-08",
+      "lat": 40.744167,
+      "lon": -104.0275,
+      "name": "O-08",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-09",
+      "lat": 40.821944,
+      "lon": -104.050556,
+      "name": "O-09",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-10",
+      "lat": 40.869722,
+      "lon": -104.107222,
+      "name": "O-10",
+      "status": "Active (321st MS)"
+    },
+    {
+      "id": "O-11",
+      "lat": 40.928333,
+      "lon": -104.066389,
+      "name": "O-11",
+      "status": "Active (321st MS)"
+    }
+  ]
+}

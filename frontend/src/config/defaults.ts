@@ -2,7 +2,6 @@ import type {
   BasemapDef,
   BasemapId,
   MapOptions,
-  MissilePreset,
   NumericField,
   NumericInputs,
   SimFlag,
@@ -20,27 +19,23 @@ export const DEFAULT_INPUTS: NumericInputs = {
   deliveryReliability: '0.95',
   warheadReliability: '0.95',
   seed: '42',
-  warheadsPerSilo: '1',
   trials: '1000',
 }
+
+/** Opened when no base is chosen (adding files must not change what loads first). */
+export const DEFAULT_BASE_ID = 'yumen'
 
 export const DEFAULT_FLAGS: Record<SimFlag, boolean> = {
   attackerKnowsKills: true,
   reprogram: false,
 }
 
-/**
- * Warheads per silo when a base file doesn't set `warheadsPerSilo`.
- * China: 3, per Lawrence (2026) Table 2 / the DoD estimate.
- */
-export const WARHEADS_PER_SILO_BY_COUNTRY: Record<string, number> = { China: 3 }
-export const DEFAULT_WARHEADS_PER_SILO = 1
-
 export const DEFAULT_MAP_OPTIONS: MapOptions = {
   basemap: 'satellite',
   projection: 'mercator',
   showLabels: false,
   showRings: false,
+  showCep: true,
   showImpacts: true,
   greyscale: false,
 }
@@ -54,48 +49,8 @@ export const LIMITS: Record<NumericField, { min: number; max: number; integer: b
   deliveryReliability: { min: 0, max: 1, integer: false },
   warheadReliability: { min: 0, max: 1, integer: false },
   seed: { min: 0, max: 2 ** 32 - 1, integer: true },
-  warheadsPerSilo: { min: 1, max: 20, integer: true },
-  trials: { min: 10, max: 20_000, integer: true },
+  trials: { min: 10, max: 100_000, integer: true },
 }
-
-const LAWRENCE_T13 = 'Lawrence (2026), Tables 1 & 3'
-
-/** Missile presets from Lawrence (2026). Each fills CEP, LR and both reliabilities. */
-export const MISSILE_PRESETS: MissilePreset[] = [
-  {
-    id: 'd5-w76',
-    label: 'Trident II D5 / W76',
-    yieldKt: 100,
-    cepM: 90,
-    lethalRadiusM: 179,
-    deliveryReliability: 0.95,
-    warheadReliability: 0.95,
-    source: `${LAWRENCE_T13}: 100 kt, CEP 90 m, LR 179 m, R_del 0.95, R_wh 0.95`,
-  },
-  {
-    id: 'd5-w88',
-    label: 'Trident II D5 / W88',
-    yieldKt: 455,
-    cepM: 90,
-    lethalRadiusM: 296,
-    deliveryReliability: 0.95,
-    warheadReliability: 0.95,
-    source: `${LAWRENCE_T13}: 455 kt, CEP 90 m, LR 296 m, R_del 0.95, R_wh 0.95`,
-  },
-  {
-    id: 'degraded',
-    label: 'Degraded accuracy (W76)',
-    yieldKt: 100,
-    cepM: 120,
-    lethalRadiusM: 179,
-    deliveryReliability: 0.95,
-    warheadReliability: 0.95,
-    source: 'Lawrence (2026), Table 5: CEP 120 m; other values as the W76',
-  },
-]
-
-/** Defaults for the "compute LR from yield & hardness" helper (Davis & Schilling 1973). */
-export const LR_HELPER_DEFAULTS = { yieldKt: '100', hardnessPsi: '2000' }
 
 /** Single-run impact animation length. Skipped when the OS asks for reduced motion. */
 export const IMPACT_ANIMATION_MS = 1200

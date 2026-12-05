@@ -1,4 +1,5 @@
 import { ChartColumn, FileDown } from 'lucide-react'
+import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { SurvivorChart, type SurvivorPoint } from '@/components/results/SurvivorChart'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -17,11 +18,10 @@ import type { BaseSummary } from '@/types'
 interface ResultsCardProps {
   simulation: SimulationApi
   base: BaseSummary | undefined
-  warheadsPerSilo: number | undefined
 }
 
 /** Single animated run: stat tiles, per-volley table, survivors chart, export. */
-export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardProps) {
+export function ResultsCard({ simulation, base }: ResultsCardProps) {
   const { sim, shown, prediction } = simulation
   const last = shown[shown.length - 1]
 
@@ -29,13 +29,12 @@ export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardPr
     return (
       <Card size="sm" className="items-center py-8 text-center text-muted-foreground">
         <ChartColumn className="size-5" aria-hidden />
-        <p className="text-xs">Run a volley to see results</p>
+        <p className="text-xs">Fire a volley to see results</p>
       </Card>
     )
   }
 
   const total = sim.silos.length
-  const wps = warheadsPerSilo ?? 1
   const chartData: SurvivorPoint[] = (prediction ?? []).map((p, v) => ({
     volley: v,
     prediction: p,
@@ -43,7 +42,7 @@ export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardPr
     conditional: v === 0 ? total : shown[v - 1]?.expectedSurvivors,
   }))
 
-  const exportInput = { sim, volleys: shown.length, base, warheadsPerSilo: wps, prediction }
+  const exportInput = { sim, volleys: shown.length, base, prediction }
   const stem = `${base?.id ?? 'run'}-seed${sim.params.seed}-v${shown.length}`
 
   return (
@@ -52,18 +51,11 @@ export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardPr
         After volley {last.volley} of {sim.params.volleys}
       </p>
       <div className="grid grid-cols-2 gap-2">
-        <Stat label="Destroyed" value={last.cumulativeDestroyed.toLocaleString()} />
-        <Stat label="% destroyed" value={`${last.pctDestroyed.toFixed(1)}%`} />
-        <Stat label="Surviving" value={last.surviving.toLocaleString()} />
-        <Stat label="% surviving" value={`${last.pctSurviving.toFixed(1)}%`} />
+        <Stat label="Destroyed" value={last.cumulativeDestroyed} format={fmtInt} />
+        <Stat label="% destroyed" value={last.pctDestroyed} format={fmtPct} />
+        <Stat label="Surviving" value={last.surviving} format={fmtInt} />
+        <Stat label="% surviving" value={last.pctSurviving} format={fmtPct} />
       </div>
-      <Card size="sm" className="gap-0.5 px-3">
-        <p className="eyebrow-muted">Surviving warheads</p>
-        <p className="text-lg font-bold tabular-nums">{(last.surviving * wps).toLocaleString()}</p>
-        <p className="text-xs text-muted-foreground tabular-nums">
-          {last.surviving} silos × {wps} warheads per silo
-        </p>
-      </Card>
 
       <div className="overflow-x-auto rounded-lg border">
         <Table className="text-xs tabular-nums">
@@ -134,11 +126,24 @@ export function ResultsCard({ simulation, base, warheadsPerSilo }: ResultsCardPr
   )
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+const fmtInt = (n: number) => Math.round(n).toLocaleString()
+const fmtPct = (n: number) => `${n.toFixed(1)}%`
+
+function Stat({
+  label,
+  value,
+  format,
+}: {
+  label: string
+  value: number
+  format: (n: number) => string
+}) {
   return (
     <Card size="sm" className="gap-0.5 px-3">
-      <p className="eyebrow-muted">{label}</p>
-      <p className="text-lg font-bold tabular-nums">{value}</p>
+      <p className="label-muted">{label}</p>
+      <p className="text-lg font-bold tabular-nums">
+        <AnimatedNumber value={value} format={format} />
+      </p>
     </Card>
   )
 }

@@ -6,19 +6,32 @@ const VOLLEY_SWATCH = ['bg-viz-1', 'bg-viz-2', 'bg-viz-3'] as const
 const VOLLEY_RING = ['border-viz-1', 'border-viz-2', 'border-viz-3'] as const
 
 interface MapLegendProps {
+  /** Distance from the map's bottom edge, clearing the attribution/scale corner (px). */
+  bottomOffset: number
   /** Show destroyed / not-targeted silo states (only once a run exists). */
   showSimStates: boolean
   /** Volleys with impacts on the map. */
   volleys: number
+  /** CEP circles are drawn around silos. */
+  showCep?: boolean
+  /** Lethal-radius rings are drawn around detonations. */
+  showLethal?: boolean
 }
 
 /** Bottom-left key for silo states and volley colours. Colour is never the only cue: every swatch is labelled. */
-export function MapLegend({ showSimStates, volleys }: MapLegendProps) {
+export function MapLegend({
+  bottomOffset,
+  showSimStates,
+  volleys,
+  showCep,
+  showLethal,
+}: MapLegendProps) {
   const named = Math.min(volleys, VOLLEY_COLOR_SLOTS)
   return (
     <Card
       size="sm"
-      className="absolute bottom-9 left-2.5 z-10 gap-1.5 px-3 py-2 text-[0.6875rem] shadow-md"
+      style={{ bottom: bottomOffset }}
+      className="absolute left-2.5 z-10 gap-1.5 px-3 py-2 text-[0.6875rem] shadow-md"
     >
       <Row>
         <Dot className="bg-map-silo" /> Intact silo
@@ -53,6 +66,19 @@ export function MapLegend({ showSimStates, volleys }: MapLegendProps) {
             Dud (warhead failure)
           </Row>
         </>
+      )}
+      {(showCep || (showLethal && volleys > 0)) && <div className="my-0.5 h-px bg-border" />}
+      {showCep && (
+        <Row>
+          <span className="inline-block size-3 rounded-full border border-dashed border-map-ring" />
+          Circular Error Probable (CEP)
+        </Row>
+      )}
+      {showLethal && volleys > 0 && (
+        <Row>
+          <span className="inline-block size-3 rounded-full border border-viz-1 bg-viz-1/10" />
+          Lethal radius around each detonation
+        </Row>
       )}
     </Card>
   )

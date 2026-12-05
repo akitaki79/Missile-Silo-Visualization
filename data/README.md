@@ -37,9 +37,11 @@ from the dropdown. The map centres itself on the average position of your silos.
 | `id`         | Short lowercase name with no spaces (letters, numbers, `-`). **Must match the filename.**            |
 | `name`       | Display name shown in the app, e.g. `"Hanggin Banner"`.                                            |
 | `country`    | Country operating the field.                                                                       |
-| `dataStatus` | `"placeholder"` if the coordinates are approximate or made up, `"verified"` if they've been checked. |
-| `source`     | Plain-text citation or URL. It's shown in the app's "Data sources" card.                           |
-| `warheadsPerSilo` | *Optional.* Warheads carried by each silo's missile, used for "surviving warheads". If you leave it out, the app uses a per-country default (China: 3, per Lawrence 2026 Table 2 / DoD estimate), otherwise 1. |
+| `countryCode` | ISO 3166-1 alpha-2 code, e.g. `"CN"`, `"US"`, `"RU"`. Shows the country flag. |
+| `location`   | *Optional.* Region, e.g. `"Gansu"` or `"Montana (341st Missile Wing)"`. |
+| `dataStatus` | `"placeholder"`: approximate or made up. `"published"`: from a cited public dataset, not independently checked. `"verified"`: checked. |
+| `source`     | Plain-text citation: who made the data, which snapshot or revision, and anything left out. |
+| `sources`    | Clickable links, `[{ "label": "...", "url": "https://..." }]`. **Every base needs at least one**; a test enforces it. |
 | `silos`      | A list of silos. Each needs a unique `id` and decimal-degree `lat` / `lon`.                        |
 
 ## Rules and tips
@@ -70,7 +72,16 @@ share the same coordinates. Extra fields such as `name` and `status` are kept in
 
 ## Current files
 
-- `yumen.json`: 119 silos converted from `raw/yumen-artifacts.csv` (the "Artifacts - Yumen"
-  spreadsheet). It's marked `placeholder` until the source is cited and checked. **Silo 69 is
-  excluded** (`--exclude "Silo 69"`) because the spreadsheet gives it the same coordinates as
-  Silo 62. Add it back once corrected coordinates are available.
+Rebuild them all with `sh scripts/build_bases.sh`; each command there records its source.
+
+| File | Silos | Source |
+| --- | --- | --- |
+| `yumen.json` | 119 | Kate Kohn (FAS), Tableau Public "Yumen Missile Silo Field" (same rows as `raw/yumen-artifacts.csv`). Silo 69 excluded: it duplicates Silo 62's coordinates in the source. |
+| `hami.json` | 103 | Kate Kohn (FAS), Tableau Public "Hami Missile Silo Field", view snapshot 2022-02-23. |
+| `hanggin-banner.json` | 80 | Kate Kohn (FAS), Tableau Public "Ordos Missile Silo Field", view snapshot 2021-11-26. |
+| `malmstrom.json` | 150 | Wikipedia, 341st Missile Wing launch sites (rev. 1316608271). Active squadrons only; the inactive 564th MS is omitted. |
+| `minot.json` | 150 | Wikipedia, 91st Missile Wing launch sites (rev. 1366867550). |
+| `warren.json` | 150 | Wikipedia, 90th Missile Wing launch sites (rev. 1284682964). Active squadrons only; the inactive 400th MS (former Peacekeeper) is omitted. |
+
+Wikipedia coordinates are whole arc-seconds (about 30 m). The Tableau views are single
+snapshots, so silos built since may be missing.

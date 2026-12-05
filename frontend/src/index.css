@@ -34,10 +34,10 @@
   --destructive: #b42318;
 
   --border: #e2ddd4; /* thin warm gray */
-  --input: #d8d2c7;
+  --input: #948d81; /* field/checkbox outlines: 3.0:1 on background, 3.2:1 on card */
   --ring: #3f6b6e;
 
-  /* Brand accent: eyebrow text + selected state of presets / toggle items. */
+  /* Brand accent: selected state of presets / toggle items, changed-count pills. */
   --maroon: #7a2e2e;
   --maroon-foreground: #fdf7f6;
 
@@ -89,6 +89,7 @@
   --color-viz-other: var(--viz-other);
   --color-map-silo: var(--map-silo);
   --color-map-space: var(--map-space);
+  --color-map-ring: var(--map-ring);
   --color-map-silo-destroyed: var(--map-silo-destroyed);
   --color-map-silo-untargeted: var(--map-silo-untargeted);
   --color-maroon-foreground: var(--maroon-foreground);
@@ -144,21 +145,30 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  /* Everything clickable shows the pointer hand; inactive controls don't. */
+  button,
+  [role='button'],
+  [role='tab'],
+  [role='radio'],
+  [role='checkbox'],
+  [role='switch'],
+  [role='option'],
+  [role='menuitem'],
+  [role='combobox'],
+  select,
+  summary,
+  a[href],
+  label[for] {
+    cursor: pointer;
+  }
+  :is(button, [role]):is(:disabled, [aria-disabled='true'], [data-disabled]) {
+    cursor: default;
+  }
 }
 
-/* @utility (not @layer components) so these accept variants, e.g. data-[state=on]:selected-maroon */
-
-/* Small uppercase tracked label, e.g. "RESEARCH TOOL". */
-@utility eyebrow {
-  @apply text-[0.6875rem] font-semibold tracking-[0.12em] text-maroon uppercase;
-}
-/* Same shape, muted — for stat/field labels. */
-@utility eyebrow-muted {
-  @apply text-[0.6875rem] font-medium tracking-[0.1em] text-muted-foreground uppercase;
-}
-/* Selected state shared by preset cards (ring) and toggle-group items (border). */
-@utility selected-maroon {
-  @apply border-maroon bg-maroon/8 text-maroon ring-maroon;
+/* Small label for stats and field captions. Sentence case, no tracking. */
+@utility label-muted {
+  @apply text-xs font-medium text-muted-foreground;
 }
 
 /* MapLibre popups/attribution, restyled with the theme tokens. */

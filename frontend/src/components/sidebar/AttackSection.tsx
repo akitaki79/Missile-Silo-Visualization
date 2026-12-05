@@ -3,6 +3,7 @@ import { LEFT_SECTIONS } from '@/components/sections'
 import { UnitInput } from '@/components/UnitInput'
 import type { SimulatorParamsApi } from '@/hooks/useSimulatorParams'
 
+/** Attack size. Damage assessment and reprogramming are under Advanced. */
 export function AttackSection({ sim }: { sim: SimulatorParamsApi }) {
   const { inputs, errors, actions } = sim
   return (
@@ -14,13 +15,15 @@ export function AttackSection({ sim }: { sim: SimulatorParamsApi }) {
           value={inputs.missilesPerVolley}
           onChange={(v) => actions.setInput('missilesPerVolley', v)}
           error={errors.missilesPerVolley}
+          hint="Launched per volley, spread evenly over the targeted silos"
         />
         <UnitInput
-          label="Number of volleys"
+          label="Volleys"
           inputMode="numeric"
           value={inputs.volleys}
           onChange={(v) => actions.setInput('volleys', v)}
           error={errors.volleys}
+          hint="Fire steps through the volleys one at a time"
         />
       </div>
     </PanelSection>

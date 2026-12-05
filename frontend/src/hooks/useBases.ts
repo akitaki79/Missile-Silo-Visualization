@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { toast } from 'sonner'
 import { getBase, listBases } from '@/api/bases'
 import type { Base, BaseSummary } from '@/types'
 
@@ -16,7 +15,6 @@ export function useBaseList() {
         if (cancelled) return
         const msg = errorMessage(e)
         setError(msg)
-        toast.error('Could not load bases', { description: msg })
       })
     return () => {
       cancelled = true
@@ -30,6 +28,7 @@ export function useBaseList() {
 export function useBase(id: string | null) {
   // Store the result tagged with its id so a stale response is never shown.
   const [loaded, setLoaded] = useState<{ id: string; base: Base } | null>(null)
+  const [failed, setFailed] = useState<{ id: string; message: string } | null>(null)
 
   useEffect(() => {
     if (!id) return
@@ -37,7 +36,7 @@ export function useBase(id: string | null) {
     getBase(id)
       .then((base) => !cancelled && setLoaded({ id, base }))
       .catch((e: unknown) => {
-        if (!cancelled) toast.error(`Could not load base "${id}"`, { description: errorMessage(e) })
+        if (!cancelled) setFailed({ id, message: errorMessage(e) })
       })
     return () => {
       cancelled = true
@@ -45,7 +44,8 @@ export function useBase(id: string | null) {
   }, [id])
 
   const base = loaded && loaded.id === id ? loaded.base : null
-  return { base, loading: id !== null && base === null }
+  const error = failed && failed.id === id && !base ? failed.message : null
+  return { base, error, loading: id !== null && base === null && error === null }
 }
 
 function errorMessage(e: unknown): string {

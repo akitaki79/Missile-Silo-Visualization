@@ -2,14 +2,25 @@ import { describe, expect, it } from 'vitest'
 import { centroidOf, toLocal } from '@/sim/projection'
 
 /** Every base file: silo ids unique, and silos ≥ 1 km apart (no duplicated coordinates). */
-const files = import.meta.glob<{ id: string; silos: { id: string; lat: number; lon: number }[] }>(
-  '../../../../data/bases/*.json',
-  { eager: true, import: 'default' },
-)
+const files = import.meta.glob<{
+  id: string
+  countryCode?: string
+  sources?: { label: string; url: string }[]
+  silos: { id: string; lat: number; lon: number }[]
+}>('../../../../data/bases/*.json', { eager: true, import: 'default' })
 
 const MIN_SPACING_M = 1000
 
 describe.each(Object.entries(files))('%s', (_path, base) => {
+  it('says where its coordinates came from (clickable source) and which country', () => {
+    expect(base.countryCode).toMatch(/^[A-Z]{2}$/)
+    expect(base.sources?.length).toBeGreaterThan(0)
+    for (const src of base.sources ?? []) {
+      expect(src.label.length).toBeGreaterThan(0)
+      expect(src.url).toMatch(/^https:\/\//)
+    }
+  })
+
   it('has unique silo ids', () => {
     const ids = base.silos.map((s) => s.id)
     expect(new Set(ids).size).toBe(ids.length)

@@ -1,67 +1,104 @@
-import { LethalRadiusHelper } from '@/components/LethalRadiusHelper'
+import { Hint } from '@/components/Hint'
 import { PanelSection } from '@/components/PanelSection'
 import { PresetGrid } from '@/components/PresetGrid'
 import { LEFT_SECTIONS } from '@/components/sections'
+import { SourceLinks } from '@/components/SourceLinks'
 import { UnitInput } from '@/components/UnitInput'
-import { MISSILE_PRESETS } from '@/config/defaults'
+import { matchPreset, presetSetFor } from '@/config/presets'
 import type { SimulatorParamsApi } from '@/hooks/useSimulatorParams'
-import { overallReliability } from '@/sim/analytic'
+import { useState } from 'react'
+import { LethalRadiusField, type LrMode } from '@/components/sidebar/LethalRadiusField'
+import type { MissilePreset } from '@/types'
 
+/** The weapon: accuracy and effect. Reliabilities are under Advanced. */
 export function MissileSection({ sim }: { sim: SimulatorParamsApi }) {
-  const { inputs, values, errors, actions } = sim
-  const { deliveryReliability: rDel, warheadReliability: rWh } = values
-
+  const { inputs, values, errors, actions, summary } = sim
+  const set = presetSetFor(summary?.country)
+  const [lrMode, setLrMode] = useState<LrMode>('direct')
+  // Selected preset: the one matching the current values, unless the user chose Custom.
+  const current = matchPreset(set.presets, values)
+  const selected = sim.state.custom ? undefined : current
+  const locked = selected
+    ? `From the ${selected.label} preset. Editing switches to Custom.`
+    : undefined
+  const unlock = () => actions.setCustom(true)
+  // Presets define the lethal radius directly, so picking one returns to that mode.
+  const pickPreset = (p: MissilePreset) => {
+    setLrMode('direct')
+    actions.applyPreset(p)
+  }
   return (
     <PanelSection section={LEFT_SECTIONS.missile}>
       <div className="grid gap-4">
+        {/* Presets first: you pick a known system, then adjust the fields it fills. */}
+        <div className="grid gap-1.5">
+          <div className="flex min-h-5 items-center gap-1">
+            <p id="presets-label" className="text-xs font-medium">
+              Presets
+            </p>
+            <Hint label="About the presets">
+              Weapons {set.attacker} could use; silos assumed {set.hardnessPsi.toLocaleString()}{' '}
+              psi.{' '}
+              <a
+                href={set.hardnessSources[0]?.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-2"
+              >
+                Sources
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Hint>
+          </div>
+          <PresetGrid
+            presets={set.presets}
+            selectedId={selected?.id}
+            onSelect={pickPreset}
+            onCustom={unlock}
+          />
+          {/* The selected preset's numbers and where they come from. */}
+          {selected && (
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Hint
+                label="About this preset"
+                text={`${selected.yieldKt.toLocaleString()} kt`}
+                side="bottom"
+                align="start"
+              >
+                {selected.hint ?? selected.source}
+              </Hint>
+              <SourceLinks sources={selected.sources ?? []} />
+            </div>
+          )}
+          {set.missing && (
+            <div className="flex">
+              <Hint label="Systems not listed" text="Not listed" side="bottom" align="start">
+                {set.missing}
+              </Hint>
+            </div>
+          )}
+        </div>
         <UnitInput
           label="CEP"
           unit="m"
           value={inputs.cepM}
           onChange={(v) => actions.setInput('cepM', v)}
           error={errors.cepM}
-          hint="Radius containing 50% of impacts"
+          hint="Radius containing half of all impacts. Smaller is more accurate"
+          locked={locked}
+          onUnlock={unlock}
         />
-        <div className="grid gap-1">
-          <UnitInput
-            label="Lethal radius vs. hardened silos"
-            unit="m"
-            value={inputs.lethalRadiusM}
-            onChange={(v) => actions.setInput('lethalRadiusM', v)}
-            error={errors.lethalRadiusM}
-          />
-          <div>
-            <LethalRadiusHelper onUse={(lr) => actions.setInput('lethalRadiusM', String(lr))} />
-          </div>
-        </div>
-        <div className="grid grid-cols-2 items-start gap-3">
-          <UnitInput
-            label="Delivery reliability"
-            value={inputs.deliveryReliability}
-            onChange={(v) => actions.setInput('deliveryReliability', v)}
-            error={errors.deliveryReliability}
-            hint="R_del · boost phase"
-          />
-          <UnitInput
-            label="Warhead reliability"
-            value={inputs.warheadReliability}
-            onChange={(v) => actions.setInput('warheadReliability', v)}
-            error={errors.warheadReliability}
-            hint="R_wh · detonation"
-          />
-        </div>
-        <p className="-mt-1 text-xs text-muted-foreground tabular-nums">
-          Overall reliability (OAR = R_del · R_wh):{' '}
-          <span className="font-semibold text-foreground">
-            {rDel !== undefined && rWh !== undefined
-              ? overallReliability(rDel, rWh).toFixed(4)
-              : '—'}
-          </span>
-        </p>
-        <div className="grid gap-2">
-          <p className="eyebrow-muted">Presets · Lawrence (2026)</p>
-          <PresetGrid presets={MISSILE_PRESETS} values={values} onSelect={actions.applyPreset} />
-        </div>
+        <LethalRadiusField
+          mode={lrMode}
+          onModeChange={setLrMode}
+          value={inputs.lethalRadiusM}
+          error={errors.lethalRadiusM}
+          onChange={(v) => actions.setInput('lethalRadiusM', v)}
+          defaultYieldKt={current?.yieldKt ?? set.presets[0]?.yieldKt ?? 100}
+          defaultHardnessPsi={set.hardnessPsi}
+          locked={locked}
+          onUnlock={unlock}
+        />
       </div>
     </PanelSection>
   )

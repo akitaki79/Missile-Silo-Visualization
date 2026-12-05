@@ -65,8 +65,10 @@ def list_bases() -> list[dict[str, Any]]:
                 "country": base.get("country", ""),
                 "dataStatus": base.get("dataStatus", "placeholder"),
                 "source": base.get("source", ""),
+                "sources": base.get("sources", []),
+                "countryCode": base.get("countryCode"),
+                "location": base.get("location"),
                 "siloCount": len(base["silos"]),
-                "warheadsPerSilo": base.get("warheadsPerSilo"),
             }
         )
     return summaries

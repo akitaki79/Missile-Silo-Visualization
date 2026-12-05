@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "compiled": "2026-12-02",
+    "rules": "No values invented. Every number is tied to a source and page/table. Where no scholarly CEP exists, cepM.value is null and the notes say so. Sources marked tier 'think-tank-database' (CSIS Missile Threat) are not peer-reviewed and themselves cite IHS Jane's; use them only as flagged fallbacks.",
+    "verifiedBy": "Values from Bulletin tables, Snyder 2024, Lieber & Press 2017 (and its appendix), and the FAS-hosted UK 2024 and France 2023 Notebooks were read directly from the PDF text. CSIS Missile Threat values were read from the live pages. Podvig 2001 is cited only second-hand, through CSIS."
+  },
+  "systems": [
+    {
+      "name": "Minuteman III / Mk12A / W78",
+      "country": "USA",
+      "attackerAgainst": ["China", "Russia"],
+      "yieldKt": {
+        "value": 335,
+        "sources": [
+          { "cite": "kristensen2026us", "where": "Table 1, p. 120: 'Mk-12A ... 1-3 W78 x 335 (MIRV)'" },
+          { "cite": "lieberpress2017appendix", "where": "Table A1, p. 2: MMIII/Mk-12A W78, 335 kt" }
+        ]
+      },
+      "cepM": {
+        "value": 120,
+        "sources": [
+          { "cite": "lieberpress2017appendix", "where": "Table A1, p. 2: 2017 MMIII/Mk-12A W78, CEP 120 m (1985: 183 m)" },
+          { "cite": "lieberpress2017", "where": "p. 25: improved Minuteman III guidance 'reportedly reduced circular error probable (CEP) from 183 to 120 meters'" }
+        ]
+      },
+      "notes": "Up to 3 RVs per missile; Notebook estimates about 200 deployed W78s, on Mk12A-equipped missiles at Minot and part of Malmstrom (Table 1 note b). Lieber & Press base CEP on Jane's, Missilethreat.com, NRDC 2001 and FAS (appendix note 3)."
+    },
+    {
+      "name": "Minuteman III / Mk21 (SERV) / W87-0",
+      "country": "USA",
+      "attackerAgainst": ["China", "Russia"],
+      "yieldKt": {
+        "value": 300,
+        "sources": [
+          { "cite": "kristensen2026us", "where": "Table 1, p. 120: 'Mk-21/SERV ... 1 W87 x 300'" },
+          { "cite": "lieberpress2017appendix", "where": "Table A1, p. 2: MMIII/Mk-21 W87, 300 kt" },
+          { "cite": "snyder2024", "where": "Table 8, p. 144: W87 300 kt" }
+        ]
+      },
+      "cepM": {
+        "range": [90, 120],
+        "sources": [
+          { "cite": "lieberpress2017appendix", "where": "Table A1, p. 2: MMIII/Mk-21 W87, CEP 90 m" },
+          { "cite": "snyder2024", "where": "Table 8, p. 144: Minuteman III W87 CEP = 120 m; fn. 116 cites IHS Jane's Weapons: Strategic 2015-2016, pp. 105-7" }
+        ]
+      },
+      "notes": "The sources disagree: 90 m (Lieber & Press) vs 120 m (Snyder, citing Jane's). The current preset uses 120 m. Single RV. Excess W87 pits are to be reused for the W87-1 (Table 1 note d, p. 120). The often-quoted 475 kt 'upgrade' yield does not appear in any of the scholarly sources reviewed here."
+    },
+    {
+      "name": "LGM-35A Sentinel / Mk21A / W87-1 (planned)",
+      "country": "USA",
+      "attackerAgainst": ["China", "Russia"],
+      "yieldKt": {
+        "value": null,
+        "sources": [
+          { "cite": "kristensen2025us", "where": "pp. 59-60: W87-1 will use a W87-like pit and 'a well-tested IHE primary design' in the Mk21A RV; Sentinel could carry 'possibly up to two' warheads per missile. No yield is given." }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": []
+      },
+      "notes": "No public scholarly yield or CEP. The Notebook gives no W87-1 yield. Non-scholarly sources (press, Wikipedia) cite 'up to 475 kt'; that figure is excluded. Initial capability is not expected until about 2032 or later (p. 60). For a placeholder, the simulator could reuse the W87-0 300 kt figure, but it must be labelled as an assumption."
+    },
+    {
+      "name": "UK Trident II D5(LE) / Mk4A / Holbrook",
+      "country": "UK",
+      "attackerAgainst": ["Russia"],
+      "yieldKt": {
+        "value": 100,
+        "sources": [
+          { "cite": "kristensen2024uk", "where": "Table 1, p. 395: 'Trident II D5(LE) ... 1-8 x 100 kt'; p. 396: full yield 'approximately 100 kilotons', and a sub-strategic variant of 'roughly 10 kilotons' (note a: low-yield warheads 'are not deployed')" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": [
+          { "cite": "kristensen2024uk", "where": "p. 400: Holbrook 'believed to be very similar to the United States' W76-0'; the Mk4A upgrade improves the 'ability to conduct hard-target kill missions' (citing Kristensen, McKinzie & Postol 2017)" }
+        ]
+      },
+      "notes": "No UK-specific CEP is public. The missile is the same pooled US Trident II D5 with a Mk4A RV, so the US D5 CEP of 90 m (Lieber & Press 2017 Table A1; Snyder 2024 Table 8) is a reasonable proxy. That is an inference, not a published UK figure. The A21 Astraea / Mk7 successor has no public yield (pp. 401-402). UK doctrine is not counterforce-oriented."
+    },
+    {
+      "name": "RS-24 Yars (SS-27 Mod 2), silo and mobile",
+      "country": "Russia",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 100,
+        "uncertain": true,
+        "sources": [
+          { "cite": "kristensen2026ru", "where": "Table 1, p. 222: '3 x 100? (MIRV)'; note f: one variant reportedly has 'light warheads', and another (Yars-S) 'more powerful, medium-yield warheads for use against hardened targets'" },
+          { "cite": "kristensen2020ru", "where": "Table 1: '4 x 100? (MIRV)'" },
+          { "cite": "csis_yars", "where": "At-a-glance table: 'Nuclear, 150-200 kT' (unfootnoted; think-tank database)" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": [
+          { "cite": "csis_yars", "where": "No accuracy given" }
+        ]
+      },
+      "notes": "No scholarly or think-tank CEP. Figures of 100-250 m circulate on Wikipedia and defence-media sites without primary sourcing; they are excluded. The Yars-S medium-yield variant has no published yield. There are 24 silo-based Yars launchers (Table 1, p. 222)."
+    },
+    {
+      "name": "RS-12M2 Topol-M (SS-27 Mod 1), silo",
+      "country": "Russia",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 800,
+        "sources": [
+          { "cite": "kristensen2026ru", "where": "Table 1, p. 222: 'SS-27 Mod 1 (silo) RS-12M2 (Topol-M) 50 ... 1 x 800'" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": []
+      },
+      "notes": "No scholarly CEP. An archived FAS Nuclear Forces Guide page lists 'CEP (Western sources) 350+'; it has no author and was not used. Topol-M is single-warhead. Note d (p. 222): the Tatishchevo regiment is being converted to Yars."
+    },
+    {
+      "name": "RS-28 Sarmat (SS-29)",
+      "country": "Russia",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 500,
+        "uncertain": true,
+        "sources": [
+          { "cite": "kristensen2026ru", "where": "Table 1, p. 222: 'SS-29 (silo) RS-28 (Sarmat) - (2026) 10 x 500? (MIRV)'" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": [
+          { "cite": "csis_sarmat", "where": "No yield or accuracy given" }
+        ]
+      },
+      "notes": "Not yet deployed (no launchers in the 2026 table). Yield is marked '?' by the authors. No public CEP. Putin's claim that it is 'twice as accurate' as its predecessor (reported by Schneider, RealClearDefense, Sept 2026) is not a number and is not scholarly."
+    },
+    {
+      "name": "UR-100NUTTH (SS-19 M3 Stiletto), legacy MIRV",
+      "country": "Russia",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 400,
+        "sources": [
+          { "cite": "kristensen2020ru", "where": "Table 1: 'SS-19 M3 Stiletto RS-18 (UR-100NUTTH) 0 launchers, 1980, 6 x 400 (MIRV)'" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": []
+      },
+      "notes": "Retired as a MIRV ICBM (0 launchers in 2020). The SS-19 airframe now carries the Avangard HGV ('1 x HGV', 12 launchers; 2026 Table 1, p. 222), which has no published yield and is not a ballistic counterforce RV. Podvig 2008 (International Security 33(1)) has archival Soviet accuracy data but was not readable here (paywalled). Historical only; probably drop from presets."
+    },
+    {
+      "name": "R-29RMU2 Sineva / Layner (SS-N-23 M2/M3), SLBM",
+      "country": "Russia",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 100,
+        "sources": [
+          { "cite": "kristensen2026ru", "where": "Table 1, p. 222: 'SS-N-23 M2/3 RSM-54 (Sineva/Layner) 5/80, 2007, 4 x 100 (MIRV)'" }
+        ]
+      },
+      "cepM": {
+        "value": 500,
+        "secondaryOnly": true,
+        "sources": [
+          { "cite": "csis_ssn23", "where": "Says the system 'initially had an accuracy of 900 m CEP, but later versions were improved to 500 m CEP', citing Podvig (ed.), Russian Strategic Nuclear Forces (MIT Press, 2001), pp. 335-337" }
+        ]
+      },
+      "notes": "The 500 m CEP is for the original R-29RM line (Podvig 2001, cited second-hand by CSIS). No public CEP for Sineva or Layner. The 2026 Notebook note i says Layner's status and capability are uncertain."
+    },
+    {
+      "name": "RSM-56 Bulava (SS-N-32), SLBM",
+      "country": "Russia",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 100,
+        "sources": [
+          { "cite": "kristensen2026ru", "where": "Table 1, p. 222: 'SS-N-32 RSM-56 (Bulava) 8/128, 2014, 6 x 100 (MIRV)'; note k: probably 4 warheads each to meet New START" },
+          { "cite": "csis_bulava", "where": "Table: 'Nuclear 100-150 kT'; text: '100-160 kT' (internally inconsistent)" }
+        ]
+      },
+      "cepM": {
+        "range": [250, 300],
+        "thinkTankOnly": true,
+        "sources": [
+          { "cite": "csis_bulava", "where": "'The RVs have an expected accuracy around 250 to 300 m CEP', citing IHS Jane's Weapons: Strategic 2015-2016, p. 79" }
+        ]
+      },
+      "notes": "No peer-reviewed CEP. The only figure is Jane's, via CSIS."
+    },
+    {
+      "name": "DF-31A / DF-31AG (CSS-10 Mod 2)",
+      "country": "China",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 425,
+        "sources": [
+          { "cite": "kristensen2026cn", "where": "Table 1, p. 294: 'DF-31A/AG CSS-10 Mod 2 104 ... 1 x 425'; table note: yields updated from Zhang (2025)" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": [
+          { "cite": "csis_df31", "where": "Original DF-31 (Mod 1): '150 - 300 m circular error probable (CEP)', citing IHS Jane's Weapons: Strategic 2015-2016, pp. 18-21. No CEP given for DF-31A or DF-31AG." }
+        ]
+      },
+      "notes": "No public CEP for the A/AG variants. The DF-31 Mod 1 figure of 150-300 m (Jane's via CSIS) is the closest proxy. Earlier Notebooks gave 200-300 kt; the 2025-2026 editions use 425 kt."
+    },
+    {
+      "name": "DF-31B (CSS-10 Mod 3), silo-based",
+      "country": "China",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 425,
+        "sources": [
+          { "cite": "kristensen2026cn", "where": "Table 1, p. 294: 'DF-31B (CSS-10 Mod 3) 320 launchers, 2023, 12,000 km, 1 x 425, 150 warheads'; note f: China has produced about half the warheads for its silo-based DF-31Bs" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": []
+      },
+      "notes": "No public CEP. The designation is in parentheses, meaning it is not an official US designation."
+    },
+    {
+      "name": "DF-5C (CSS-4 Mod 4)",
+      "country": "China",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": null,
+        "text": "1 x 'multi-MT'",
+        "sources": [
+          { "cite": "kristensen2026cn", "where": "Table 1, p. 294: 'DF-5C (CSS-4 Mod 4) 5 launchers, (2025), 13,000 km, 1 x \"multi-MT\"'" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": []
+      },
+      "notes": "The only yield given is 'multi-megaton', with no number. For comparison, the DF-5A is '1 x 4.5 MT' in the same table, but that number must not be transferred to the DF-5C. No public CEP. Assigning a numeric yield would be invention."
+    },
+    {
+      "name": "JL-3 (CSS-N-20), SLBM",
+      "country": "China",
+      "attackerAgainst": ["USA"],
+      "yieldKt": {
+        "value": 425,
+        "sources": [
+          { "cite": "kristensen2026cn", "where": "Table 1, p. 294: 'JL-3 CSS-N-20 6/72, 2022, 9,000+ km, 1 x 425, 72 warheads'" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": []
+      },
+      "notes": "No public CEP. CSIS has no JL-3 page; its JL-2 page gives '150 or 300 m CEP' (Jane's 2015-16, pp. 25-26), which applies to the JL-2, not the JL-3. Range of 9,000+ km from Chinese waters limits US targets."
+    },
+    {
+      "name": "M51.1 / TN75 and M51.2 / TNO",
+      "country": "France",
+      "attackerAgainst": ["Russia"],
+      "yieldKt": {
+        "value": 100,
+        "sources": [
+          { "cite": "kristensen2023fr", "where": "Table 1, p. 273: 'M51.1 16, 2010, 4-6 x 100 (MIRV), TN75' and 'M51.2 32, 2016, 4-6 x 100 (MIRV), TNO'; note d: 'considerable uncertainty regarding the yields of the new warheads'; TNO 'approximately 100 kilotons'" },
+          { "cite": "csis_m51", "where": "'Each MIRV has a nuclear yield of 150 kT' (Jane's 2015-16, p. 30)" }
+        ]
+      },
+      "cepM": {
+        "value": null,
+        "sources": [
+          { "cite": "csis_m51", "where": "No numeric accuracy; says only 'improved accuracy' over M45" }
+        ]
+      },
+      "notes": "No public CEP. Yield is 100 kt (Notebook) vs 150 kt (Jane's via CSIS). The 2025 French Notebook (81(4), 313-326) was not read; check it for an M51.3 update. French doctrine is countervalue, not counterforce."
+    }
+  ],
+  "flaggedExistingPresets": [
+    {
+      "system": "R-36M2 / SS-18 M6",
+      "issue": "Snyder 2024, Table 8, p. 144 uses CEP = 120 m and 800 kt for the SS-18. The existing preset uses 500 m. Snyder (p. 144) says it is 'not known publicly whether the 120-m CEP ... reflects current Russian (or Chinese) capabilities' and gives no source for the SS-18 CEP. Kristensen 2026 Russia Table 1 (p. 222) gives '10 x 500-800 (MIRV)' and estimates only 5 warheads per missile."
+    },
+    {
+      "system": "Minuteman III / W87",
+      "issue": "The preset uses 120 m (Snyder, citing Jane's). Lieber & Press 2017 appendix Table A1 gives 90 m. Consider showing both."
+    },
+    {
+      "system": "DF-41",
+      "issue": "Kristensen 2026 China Table 1 (p. 294): 'Up to 3 x 425', CSS-20 (mobile), 28 launchers. The 'about 100 m' CEP traces to CSIS Missile Threat, which cites IHS Jane's Weapons: Strategic 2015-2016, pp. 21-22; it is not peer-reviewed."
+    },
+    {
+      "system": "DF-5B",
+      "issue": "Kristensen 2026 China Table 1 (p. 294): 'Up to 5 x 425', 12 launchers. Confirms 425 kt."
+    }
+  ],
+  "citations": [
+    { "id": "kristensen2026us", "tier": "Nuclear Notebook", "text": "Hans M. Kristensen, Matt Korda, Eliana Johns, and Mackenzie Knight-Boyle, \"United States nuclear weapons, 2026,\" Bulletin of the Atomic Scientists 82, no. 2 (2026): 119-150.", "doi": "10.1080/00963402.2026.2633029", "url": "https://thebulletin.org/wp-content/uploads/2026/03/rbul_a_2633029_t0001.pdf", "note": "Table 1 PDF; Table 1 is on p. 120" },
+    { "id": "kristensen2025us", "tier": "Nuclear Notebook", "text": "Hans M. Kristensen, Matt Korda, Eliana Johns, and Mackenzie Knight, \"United States nuclear weapons, 2025,\" Bulletin of the Atomic Scientists 81, no. 1 (2025): 53-79.", "doi": "10.1080/00963402.2024.2441624", "url": "https://fas.org/wp-content/uploads/2025/01/United-States-nuclear-weapons-2025.pdf" },
+    { "id": "kristensen2026ru", "tier": "Nuclear Notebook", "text": "Hans M. Kristensen, Matt Korda, Eliana Johns, and Mackenzie Knight-Boyle, \"Russian nuclear weapons, 2026,\" Bulletin of the Atomic Scientists 82, no. 3 (2026): 221-254.", "doi": "10.1080/00963402.2026.2659527", "url": "https://thebulletin.org/wp-content/uploads/2026/05/rbul_a_2659527_t0001-full.pdf", "note": "Table 1 is on p. 222" },
+    { "id": "kristensen2020ru", "tier": "Nuclear Notebook", "text": "Hans M. Kristensen and Matt Korda, \"Russian nuclear weapons, 2020,\" Bulletin of the Atomic Scientists 76, no. 2 (2020): 102-117.", "doi": "10.1080/00963402.2020.1728985", "url": "https://thebulletin.org/wp-content/uploads/2020/08/Table-1-Nuclear-Notebook-Russian-nuclear-forces-March-2020.pdf", "note": "Table 1 values read from the Bulletin-hosted table PDF. Volume, pages and DOI are from memory and were not re-checked online; verify them." },
+    { "id": "kristensen2026cn", "tier": "Nuclear Notebook", "text": "Hans M. Kristensen, Matt Korda, Eliana Johns, and Mackenzie Knight-Boyle, \"Chinese nuclear weapons, 2026,\" Bulletin of the Atomic Scientists 82, no. 4 (2026): 293-322.", "doi": "10.1080/00963402.2026.2691662", "url": "https://thebulletin.org/wp-content/uploads/2026/07/rbul_a_2691662_t0001.pdf", "note": "Table 1 is on p. 294" },
+    { "id": "kristensen2024uk", "tier": "Nuclear Notebook", "text": "Hans M. Kristensen, Matt Korda, Eliana Johns, and Mackenzie Knight, \"United Kingdom nuclear weapons, 2024,\" Bulletin of the Atomic Scientists 80, no. 6 (2024): 394-407.", "doi": "10.1080/00963402.2024.2420550", "url": "https://fas.org/wp-content/uploads/2024/11/United-Kingdom-nuclear-weapons-2024.pdf" },
+    { "id": "kristensen2023fr", "tier": "Nuclear Notebook", "text": "Hans M. Kristensen, Matt Korda, and Eliana Johns, \"French nuclear weapons, 2023,\" Bulletin of the Atomic Scientists 79, no. 4 (2023): 272-281.", "doi": "10.1080/00963402.2023.2223088", "url": "https://fas.org/wp-content/uploads/2023/07/French-nuclear-weapons-2023.pdf", "note": "A newer edition exists but was not read: Kristensen, Korda, Johns, and Knight-Boyle, \"French nuclear weapons, 2025,\" Bulletin 81, no. 4 (2025): 313-326, doi:10.1080/00963402.2025.2524251" },
+    { "id": "lieberpress2017", "tier": "peer-reviewed", "text": "Keir A. Lieber and Daryl G. Press, \"The New Era of Counterforce: Technological Change and the Future of Nuclear Deterrence,\" International Security 41, no. 4 (Spring 2017): 9-49.", "doi": "10.1162/isec_a_00273", "url": "https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/isec_a_00273_LieberPress.pdf" },
+    { "id": "lieberpress2017appendix", "tier": "peer-reviewed (online appendix)", "text": "Keir A. Lieber, Daryl G. Press, and Jonathan W. Chipman, \"The New Era of Counterforce: Technical Appendix,\" April 20, 2017, Harvard Dataverse.", "doi": "10.7910/DVN/NKZJVT", "url": "https://dataverse.harvard.edu/api/access/datafile/3013756", "note": "Table A1 is on p. 2. Sources: McKinzie et al., NRDC 2001, p. 19; Miller, The Cold War, App. 7; Lennox, IHS Jane's; FAS Nuclear Forces Guide; Missilethreat.com" },
+    { "id": "snyder2024", "tier": "peer-reviewed", "text": "Ryan Snyder, \"Assessing the Lethality of Conventional Weapons against Strategic Missile Silos in the United States, Russia, and China,\" Science & Global Security 32, nos. 1-3 (2024): 105-173.", "doi": "10.1080/08929882.2024.2393537", "url": "https://scienceandglobalsecurity.org/archive/sgs32snyder.pdf", "note": "Table 8 is on p. 144; fn. 116 cites Jane's Weapons: Strategic 2015-2016 for the US CEPs" },
+    { "id": "csis_yars", "tier": "think-tank-database", "text": "Missile Defense Project, \"RS-24 Yars (SS-27 Mod 2),\" Missile Threat, CSIS, August 10, 2016, last modified April 23, 2024.", "url": "https://missilethreat.csis.org/missile/rs-24/" },
+    { "id": "csis_sarmat", "tier": "think-tank-database", "text": "Missile Defense Project, \"RS-28 Sarmat,\" Missile Threat, CSIS, May 17, 2017, last modified April 23, 2024.", "url": "https://missilethreat.csis.org/missile/rs-28-sarmat/" },
+    { "id": "csis_bulava", "tier": "think-tank-database", "text": "Missile Defense Project, \"RSM-56 Bulava (SS-N-32),\" Missile Threat, CSIS, August 10, 2016, last modified April 23, 2024.", "url": "https://missilethreat.csis.org/missile/ss-n-32-bulava/" },
+    { "id": "csis_ssn23", "tier": "think-tank-database", "text": "Missile Defense Project, \"R-29RM Shtil (SS-N-23),\" Missile Threat, CSIS, August 10, 2016, last modified April 23, 2024 (citing Pavel Podvig, ed., Russian Strategic Nuclear Forces, MIT Press, 2001, pp. 335-337).", "url": "https://missilethreat.csis.org/missile/ss-n-23/" },
+    { "id": "csis_df31", "tier": "think-tank-database", "text": "Missile Defense Project, \"DF-31 (Dong Feng-31 / CSS-10),\" Missile Threat, CSIS, August 12, 2016, last modified April 23, 2024.", "url": "https://missilethreat.csis.org/missile/df-31/" },
+    { "id": "csis_df41", "tier": "think-tank-database", "text": "Missile Defense Project, \"DF-41 (Dong Feng-41 / CSS-X-20),\" Missile Threat, CSIS, August 12, 2016, last modified April 23, 2024 (CEP about 100 m, citing IHS Jane's Weapons: Strategic 2015-2016, pp. 21-22).", "url": "https://missilethreat.csis.org/missile/df-41/" },
+    { "id": "csis_m51", "tier": "think-tank-database", "text": "Missile Defense Project, \"M51,\" Missile Threat, CSIS, November 30, 2016, last modified April 23, 2024.", "url": "https://missilethreat.csis.org/missile/m51/" },
+    { "id": "csis_jl2", "tier": "think-tank-database", "text": "Missile Defense Project, \"JL-2,\" Missile Threat, CSIS, August 12, 2016, last modified April 23, 2024.", "url": "https://missilethreat.csis.org/missile/jl-2/" }
+  ],
+  "notYetRead_possiblyUseful": [
+    { "text": "L. M. Arthur and R. Scott Kemp, \"Emerging Accuracy of Ballistic Missile Guidance Systems,\" Science & Global Security 33, nos. 1-3 (2025): 48-67.", "doi": "10.1080/08929882.2025.2557088", "why": "Simulates INS, GNSS and combined guidance accuracy limits at ICBM range. Could give a physics-based CEP floor for systems with no public CEP. The full text was blocked from this environment." },
+    { "text": "Eli Sanchez, \"The Counter-Silo Capabilities of Conventional Prompt Strike Weapons,\" Science & Global Security 33, nos. 1-3 (2025): 3-47.", "doi": "10.1080/08929882.2025.2545051", "why": "Compares hypersonic weapons with nuclear ballistic missiles against silos, so it likely tabulates nuclear CEP and yield assumptions. Full text blocked." },
+    { "text": "Pavel Podvig, \"The Window of Vulnerability That Wasn't: Soviet Military Buildup in the 1970s - A Research Note,\" International Security 33, no. 1 (Summer 2008): 118-138.", "doi": "10.1162/isec.2008.33.1.118", "why": "Archival Soviet SS-18 and SS-19 accuracy data. Paywalled." },
+    { "text": "Wu Riqiang, \"Living with Uncertainty: Modeling China's Nuclear Survivability,\" International Security 44, no. 4 (Spring 2020): 84-118.", "doi": "10.1162/isec_a_00376", "why": "Models US strikes on Chinese silos; its CEP and hardness inputs are cited by later CSIS work. Paywalled." }
+  ]
+}

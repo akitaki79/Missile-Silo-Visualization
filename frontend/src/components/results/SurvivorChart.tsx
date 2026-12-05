@@ -5,6 +5,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart'
+import { countAxisFormatter } from '@/lib/format'
 
 export interface SurvivorPoint {
   volley: number
@@ -31,7 +32,7 @@ export function SurvivorChart({ data, siloCount }: { data: SurvivorPoint[]; silo
   return (
     <figure className="grid gap-2">
       <ChartContainer config={config} className="aspect-[4/3] w-full">
-        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
           <CartesianGrid vertical={false} strokeDasharray="0" />
           <XAxis
             dataKey="volley"
@@ -46,6 +47,7 @@ export function SurvivorChart({ data, siloCount }: { data: SurvivorPoint[]; silo
             axisLine={false}
             width={40}
             allowDecimals={false}
+            tickFormatter={countAxisFormatter(siloCount)}
           />
           <ChartTooltip
             content={

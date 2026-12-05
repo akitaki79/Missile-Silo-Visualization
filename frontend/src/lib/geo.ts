@@ -1,5 +1,5 @@
 import circle from '@turf/circle'
-import type { FeatureCollection, Point, Polygon } from 'geojson'
+import type { GeoJsonProperties, FeatureCollection, Point, Polygon } from 'geojson'
 import type { Silo } from '@/types'
 
 export type LngLat = [lon: number, lat: number]
@@ -86,12 +86,24 @@ export function distanceM(
   return R * Math.hypot(x, y)
 }
 
-/** True geodesic circles of `radiusM` around each silo, correct at any zoom. */
-export function lethalRings(silos: Silo[], radiusM: number): FeatureCollection<Polygon> {
+/**
+ * True geodesic circles of `radiusM` around points, each feature carrying the point's own properties
+ * (e.g. the volley colour slot). Used for CEP around silos and lethal radius around
+ * detonations.
+ */
+export function rings<P extends GeoJsonProperties>(
+  points: { lat: number; lon: number; props?: P }[],
+  radiusM: number,
+  steps = 48,
+): FeatureCollection<Polygon> {
   return {
     type: 'FeatureCollection',
-    features: silos.map((s) =>
-      circle([s.lon, s.lat], radiusM / 1000, { steps: 64, units: 'kilometers' }),
+    features: points.map((p) =>
+      circle([p.lon, p.lat], radiusM / 1000, {
+        steps,
+        units: 'kilometers',
+        properties: p.props ?? {},
+      }),
     ),
   }
 }

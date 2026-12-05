@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { toast } from 'sonner'
 import type { BatchResult } from '@/sim/batch'
 import type { BatchMessage, BatchRequest } from '@/sim/batch.worker'
 import type { Base, SimulatorParams } from '@/types'
@@ -13,6 +12,7 @@ export function useBatch(runKey: string | null) {
     data: BatchResult
   } | null>(null)
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
+  const [error, setError] = useState<string | null>(null)
   const workerRef = useRef<Worker | null>(null)
 
   const cancel = useCallback(() => {
@@ -26,6 +26,7 @@ export function useBatch(runKey: string | null) {
   const run = useCallback(
     (base: Base, params: SimulatorParams, key: string) => {
       cancel()
+      setError(null)
       const worker = new Worker(new URL('../sim/batch.worker.ts', import.meta.url), {
         type: 'module',
       })
@@ -38,14 +39,14 @@ export function useBatch(runKey: string | null) {
         else {
           if (msg.type === 'done')
             setResult({ key, params, siloCount: base.silos.length, data: msg.result })
-          else toast.error('Monte Carlo run failed', { description: msg.message })
+          else setError(msg.message)
           worker.terminate()
           workerRef.current = null
           setProgress(null)
         }
       }
       worker.onerror = (e) => {
-        toast.error('Monte Carlo worker crashed', { description: e.message })
+        setError(e.message || 'The trials worker stopped unexpectedly.')
         cancel()
       }
 
@@ -63,6 +64,8 @@ export function useBatch(runKey: string | null) {
     /** The shown result was computed with different parameters. */
     stale: result !== null && result.key !== runKey,
     running: progress !== null,
+    /** The last run failed (message), until the next run starts. */
+    error,
     progress,
     run,
     cancel,
