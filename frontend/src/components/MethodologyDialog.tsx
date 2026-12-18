@@ -1,5 +1,6 @@
 import { BookOpen } from 'lucide-react'
 import { RefLink } from '@/components/RefLink'
+import { CREDITS } from '@/config/credits'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -30,7 +31,9 @@ export function MethodologyDialog() {
       </Tooltip>
       <DialogContent className="grid max-h-[85dvh] grid-rows-[auto_1fr] gap-0 p-0 sm:max-w-2xl">
         <DialogHeader className="border-b p-6 pb-4">
-          <DialogTitle className="text-xl font-bold tracking-tight">Methodology</DialogTitle>
+          <DialogTitle className="text-xl font-bold tracking-tight">
+            About &amp; Methodology
+          </DialogTitle>
           <DialogDescription>
             How the simulator models a counterforce strike, following{' '}
             <RefLink cite="davisSchilling1973" /> and <RefLink cite="lawrence2026" />.
@@ -64,11 +67,11 @@ export function MethodologyDialog() {
               it, and survives otherwise. This is the &ldquo;cookie-cutter&rdquo; rule both papers
               use. It applies to every silo, so a warhead aimed at one silo can destroy a neighbour.
               Combining it with the CEP gives the single-shot kill probability, SSKP = 1 −
-              0.5^((LR/CEP)²). The optional helper computes LR from yield and silo hardness with the
-              Davis &amp; Schilling formula. That formula gives about 171 m for a 100 kt warhead
-              against 2,000 psi, while Lawrence uses 179 m, the value given by the paper&rsquo;s
-              alternative General Electric formula for targets above 1,000 psi. Sources differ, so
-              you can enter LR directly.
+              0.5^((LR/CEP)²). The optional helper computes LR from yield and silo hardness with the{' '}
+              <RefLink cite="davisSchilling1973" /> formula. That formula gives about 171 m for a
+              100 kt warhead against 2,000 psi, while <RefLink cite="lawrence2026" /> uses 179 m,
+              the value given by the paper&rsquo;s alternative General Electric formula for targets
+              above 1,000 psi. Sources differ, so you can enter LR directly.
             </Section>
 
             <Section title="Reliability: two kinds of failure">
@@ -86,19 +89,19 @@ export function MethodologyDialog() {
               </ul>
               <p className="mt-2">
                 Overall reliability is OAR = R_del · R_wh, and the terminal kill probability per
-                warhead is TKP = R_del · R_wh · SSKP. Defaults are Lawrence&apos;s Table 1 values
-                (0.95 each).
+                warhead is TKP = R_del · R_wh · SSKP. Defaults are the Table 1 values of{' '}
+                <RefLink cite="lawrence2026" /> (0.95 each).
               </p>
             </Section>
 
             <Section title="Two different attacker capabilities">
               <ul className="ml-4 list-disc space-y-1">
                 <li>
-                  <strong>Reprogramming (within a volley)</strong>: from Davis &amp; Schilling. If
-                  on, boost failures are detected and replaced from reserves before warheads are
-                  assigned, so only the A = N − failures surviving warheads (on average N · R_del)
-                  are spread over the targets. Those can then fail only by warhead reliability, so
-                  TKP = R_wh · SSKP.
+                  <strong>Reprogramming (within a volley)</strong>: from{' '}
+                  <RefLink cite="davisSchilling1973" />. If on, boost failures are detected and
+                  replaced from reserves before warheads are assigned, so only the A = N − failures
+                  surviving warheads (on average N · R_del) are spread over the targets. Those can
+                  then fail only by warhead reliability, so TKP = R_wh · SSKP.
                 </li>
                 <li>
                   <strong>Damage assessment (between volleys)</strong>: if the attacker knows which
@@ -116,9 +119,9 @@ export function MethodologyDialog() {
             </Section>
 
             <Section title="The analytic comparison">
-              Lawrence&apos;s &ldquo;standard reductionist analysis&rdquo; computes the expected
-              number of surviving silos, x̄ = Σ (1 − TKP)^nᵢ, plus any untargeted silos. The chart
-              shows it two ways:
+              The Davis and Schilling model (<RefLink cite="davisSchilling1973" />, as applied by{' '}
+              <RefLink cite="lawrence2026" />) computes the expected number of surviving silos, x̄ =
+              Σ (1 − TKP)^nᵢ, plus any untargeted silos. The chart shows it two ways:
               <ul className="mt-1 ml-4 list-disc space-y-1">
                 <li>
                   <strong>Dashed</strong>: per volley, using that volley&apos;s actual allocation
@@ -130,16 +133,17 @@ export function MethodologyDialog() {
                 </li>
               </ul>
               <p className="mt-2">
-                Comparing simulated outcomes with that single up-front number is the point of
-                Lawrence&apos;s paper: the reductionist figure hides how widely real outcomes can
-                vary.
+                Comparing simulated outcomes with that single up-front number is the point of{' '}
+                <RefLink cite="lawrence2026" />: the single expected value hides how widely real
+                outcomes can vary.
               </p>
             </Section>
 
             <Section title="Monte Carlo trials">
               One animated run is a single draw. &ldquo;Run trials&rdquo; repeats the whole campaign
               many times, each with its own random seed derived from yours, and reports the mean ±
-              standard deviation of surviving silos, the range, and a histogram, as Lawrence does.
+              standard deviation of surviving silos, the range, and a histogram, as{' '}
+              <RefLink cite="lawrence2026" /> does.
             </Section>
 
             <Section title="Not modelled yet">
@@ -148,13 +152,13 @@ export function MethodologyDialog() {
                 <li>Burst timing and second-shot windows.</li>
                 <li>Non-Gaussian (e.g. fat-tailed) miss distributions.</li>
                 <li>
-                  Graded damage functions, such as the &ldquo;Sigma-20&rdquo; function Davis &amp;
-                  Schilling mention.
+                  Graded damage functions, such as the &ldquo;Sigma-20&rdquo; function{' '}
+                  <RefLink cite="davisSchilling1973" /> mention.
                 </li>
               </ul>
               <p className="mt-2">
-                Lawrence&apos;s fratricide and fat-tail models are in the paper&apos;s supplementary
-                material and are not implemented here.
+                The fratricide and fat-tail models of <RefLink cite="lawrence2026" /> are in the
+                paper&apos;s supplementary material and are not implemented here.
               </p>
             </Section>
 
@@ -162,6 +166,20 @@ export function MethodologyDialog() {
               Silo coordinates marked <strong>Placeholder data</strong> are unverified. Don&apos;t
               treat them as confirmed silo locations. Each silo field&apos;s source opens from View
               source under the silo field picker.
+            </Section>
+
+            <Section title="Credits">
+              By {CREDITS.authors.join(', ')}. The authors are affiliated with the{' '}
+              <a
+                href={CREDITS.labUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-current/40 underline-offset-2 hover:decoration-current"
+              >
+                {CREDITS.lab}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              .
             </Section>
 
             <Section title="References">

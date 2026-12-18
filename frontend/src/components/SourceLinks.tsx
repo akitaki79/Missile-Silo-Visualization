@@ -1,20 +1,31 @@
-import { ExternalLink } from 'lucide-react'
-import type { SourceLink } from '@/types'
+import { Fragment } from 'react'
+import type { HintPart, SourceLink } from '@/types'
 
-/** Outbound source links (icon + short citation), rounded rectangles, not pills. */
-export function SourceLinks({ sources }: { sources: SourceLink[] }) {
-  return sources.map((s) => (
+const LINK = 'underline decoration-current/40 underline-offset-2 hover:decoration-current'
+
+/** A source named the one way it is named everywhere ("Author (Year)"), linked to it. */
+export function Cite({ source, text }: { source: SourceLink; text?: string }) {
+  return (
     <a
-      key={s.url}
-      href={s.url}
+      href={source.url}
       target="_blank"
       rel="noopener noreferrer"
-      title={s.label}
-      className="inline-flex h-6 items-center gap-1.5 rounded-md px-1 text-xs font-medium text-primary transition-colors hover:bg-muted hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      title={source.label}
+      className={LINK}
     >
-      <ExternalLink className="size-3.5 shrink-0" aria-hidden />
-      {s.short ?? s.label}
-      <span className="sr-only">: {s.label} (opens in a new tab)</span>
+      {text ?? source.short ?? source.label}
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
-  ))
+  )
+}
+
+/** Text whose citations are links to their sources (same style as RefLink). */
+export function CitedText({ parts }: { parts: HintPart[] }) {
+  return parts.map((p, i) =>
+    typeof p === 'string' ? (
+      <Fragment key={i}>{p}</Fragment>
+    ) : (
+      <Cite key={i} source={p.source} text={p.text} />
+    ),
+  )
 }

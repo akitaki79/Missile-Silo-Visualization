@@ -17,7 +17,7 @@ export interface SurvivorPoint {
 const SERIES = [
   { key: 'simulated', label: 'Simulated', dash: undefined },
   { key: 'conditional', label: 'Expected (per volley, conditional)', dash: '6 4' },
-  { key: 'prediction', label: 'Reductionist prediction (up-front)', dash: '1.5 3.5' },
+  { key: 'prediction', label: 'Davis and Schilling prediction (up-front)', dash: '1.5 3.5' },
 ] as const
 
 // Validated categorical slots (index.css --viz-*); the dash pattern is the secondary cue.

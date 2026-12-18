@@ -7,7 +7,7 @@ the UI: every journey below should still work, and every control should obey its
 
 | Where | What | Changes the outcome? |
 | --- | --- | --- |
-| Left panel: **Target, Missile, Attack** | The scenario: silo field, presets, CEP, lethal radius, reliabilities, missiles per volley, volleys, damage assessment, reprogramming | Yes |
+| Left panel: **Target, Missile, Volleys** | The scenario: silo field, presets, CEP, lethal radius, reliabilities, missiles per volley, volleys, damage assessment, reprogramming | Yes |
 | Left panel: **Run settings** (collapsed) | How it's run: random seed, Monte Carlo trials | Seed yes; trials only sizes the batch |
 | Map: **Map layers** button | Basemap, projection, impacts, rings, labels, greyscale | No |
 | Right panel: **Results** tabs | Single run, Monte Carlo, Model (assumptions, formulas, data sources) | No |

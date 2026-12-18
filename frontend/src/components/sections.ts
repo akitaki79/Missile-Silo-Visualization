@@ -23,7 +23,7 @@ export interface SectionDef {
 export const LEFT_SECTIONS = {
   target: { id: 'section-target', title: 'Target', icon: Crosshair },
   missile: { id: 'section-missile', title: 'Missile', icon: Rocket },
-  attack: { id: 'section-attack', title: 'Attack', icon: Repeat },
+  attack: { id: 'section-attack', title: 'Volleys', icon: Repeat },
   advanced: { id: 'section-advanced', title: 'Advanced', icon: SlidersHorizontal },
   display: { id: 'section-display', title: 'Display', icon: Eye },
 } satisfies Record<string, SectionDef>

@@ -14,8 +14,8 @@ The values people change most. Everything else has a sensible default.
 | Missile preset (per target country) or Custom | Missile | Fills CEP, lethal radius, both reliabilities. While a preset is selected, CEP and LR are locked; clicking/typing in them or choosing Custom unlocks them with the same values |
 | CEP (m) | Missile | Accuracy |
 | Lethal radius (m) ⇄ Yield (kt) + Silo hardness (psi) | Missile | Kill distance, entered directly or computed (Davis & Schilling). Switching modes keeps the same LR (yield is solved for it) |
-| Missiles per volley | Attack | Attack size |
-| Volleys | Attack | Number of volleys |
+| Missiles per volley | Volleys | Attack size |
+| Volleys | Volleys | Number of volleys |
 
 ## 2. Advanced (collapsed; "n changed"; Controls panel)
 

@@ -1,6 +1,6 @@
 /**
- * Analytic model: Lawrence (2026) "standard reductionist analysis", with the
- * reprogramming variant of Davis & Schilling (1973).
+ * Analytic model: Davis & Schilling (1973), including their reprogramming variant, as
+ * applied by Lawrence (2026).
  *
  *   SSKP      = 1 − 0.5^((LR / CEP)²)                     (both papers)
  *   OAR       = R_del · R_wh                               (Lawrence Table 1; D&S)
@@ -62,7 +62,7 @@ export function expectedSurvivors(
   return x
 }
 
-/** x̄ when `warheads` are split evenly over `targets` (Lawrence's reductionist allocation). */
+/** x̄ when `warheads` are split evenly over `targets` (the even allocation of Davis & Schilling and Lawrence). */
 export function evenSplitSurvivors(warheads: number, targets: number, tkpValue: number): number {
   if (targets <= 0) return 0
   if (warheads < targets) return warheads * (1 - tkpValue) + (targets - warheads)
@@ -78,12 +78,12 @@ export interface CampaignParams extends ReliabilityParams {
 }
 
 /**
- * Up-front "reductionist prediction" for the whole campaign, computed before any firing
+ * Up-front Davis and Schilling prediction for the whole campaign, computed before any firing
  * (Lawrence 2026). Assumes perfect damage assessment and an even split each volley: volley v
  * targets the expected survivors of volley v − 1 (rounded to whole silos for the split).
  * Returns [S, x̄₁, x̄₂, …], expected silos surviving after each volley.
  */
-export function reductionistPrediction(p: CampaignParams, siloCount: number): number[] {
+export function davisSchillingPrediction(p: CampaignParams, siloCount: number): number[] {
   const t = tkp(sskp(p.lethalRadiusM, p.cepM), p)
   const a = availableWarheads(p.missilesPerVolley, p)
   const out = [siloCount]

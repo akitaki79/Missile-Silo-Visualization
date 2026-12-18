@@ -13,8 +13,8 @@ import { countAxisFormatter } from '@/lib/format'
 import type { BatchApi } from '@/hooks/useBatch'
 import { LIMITS } from '@/config/defaults'
 import { batchSummaryCsv, batchTrialsCsv, downloadFile } from '@/lib/export'
-import { ci95, convergence, fmt2, sig } from '@/lib/montecarlo'
-import { reductionistPrediction } from '@/sim/analytic'
+import { ci95, convergence, fmt2, histogramBins, sig, type HistogramBin } from '@/lib/montecarlo'
+import { davisSchillingPrediction } from '@/sim/analytic'
 import { useMemo } from 'react'
 
 const histConfig = {
@@ -96,7 +96,7 @@ export function MonteCarloCard({
   }
 
   const final = result.survivorsByVolley[result.survivorsByVolley.length - 1]
-  const prediction = reductionistPrediction(params, siloCount)
+  const prediction = davisSchillingPrediction(params, siloCount)
   if (!final) return null
 
   return (
@@ -122,7 +122,7 @@ export function MonteCarloCard({
             </span>
           </p>
           <p className="text-xs text-muted-foreground tabular-nums">
-            Range {final.min}–{final.max} · reductionist prediction{' '}
+            Range {final.min}–{final.max} · Davis and Schilling prediction{' '}
             {prediction[params.volleys]?.toFixed(1)}
           </p>
           <p className="flex items-center gap-1 text-xs tabular-nums">
@@ -160,12 +160,12 @@ export function MonteCarloCard({
         </figcaption>
         <ChartContainer config={histConfig} className="aspect-[4/3] w-full">
           <BarChart
-            data={result.finalHistogram}
+            data={histogramBins(result.finalHistogram)}
             margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
             barCategoryGap={2}
           >
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="survivors" tickLine={false} axisLine={false} tickMargin={6} />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={6} />
             <YAxis
               tickLine={false}
               axisLine={false}
@@ -178,8 +178,8 @@ export function MonteCarloCard({
               content={
                 <ChartTooltipContent
                   labelFormatter={(_, payload) => {
-                    const p = payload[0]?.payload as { survivors: number } | undefined
-                    return `${p?.survivors ?? ''} silos surviving`
+                    const p = payload[0]?.payload as HistogramBin | undefined
+                    return `${p?.label ?? ''} silos surviving`
                   }}
                 />
               }
@@ -187,7 +187,8 @@ export function MonteCarloCard({
             <Bar
               dataKey="count"
               fill="var(--color-count)"
-              radius={[4, 4, 0, 0]}
+              // Small radius: at 30 bars on a phone, a bar is only ~8 px wide.
+              radius={[2, 2, 0, 0]}
               isAnimationActive={false}
             />
           </BarChart>

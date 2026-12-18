@@ -64,3 +64,37 @@ export function convergence(xs: readonly number[], points = 40): ConvergencePoin
   }
   return out
 }
+
+export interface HistogramBin {
+  /** Lowest and highest survivor count in the bin (equal for one-wide bins). */
+  lo: number
+  hi: number
+  /** Axis/tooltip label: "46" or "44–45". */
+  label: string
+  count: number
+}
+
+/**
+ * Histogram for display: contiguous bins from the lowest to the highest outcome, empty ones
+ * included so the x-axis is a true scale, grouped into equal-width bins of whole silos when
+ * the range would need more than `maxBins` bars (otherwise bars get too thin to see).
+ */
+export function histogramBins(
+  hist: readonly { survivors: number; count: number }[],
+  maxBins = 30,
+): HistogramBin[] {
+  if (hist.length === 0) return []
+  const min = Math.min(...hist.map((h) => h.survivors))
+  const max = Math.max(...hist.map((h) => h.survivors))
+  const width = Math.max(1, Math.ceil((max - min + 1) / maxBins))
+  const bins: HistogramBin[] = []
+  for (let lo = min; lo <= max; lo += width) {
+    const hi = Math.min(lo + width - 1, max)
+    bins.push({ lo, hi, label: lo === hi ? String(lo) : `${lo}–${hi}`, count: 0 })
+  }
+  for (const h of hist) {
+    const bin = bins[Math.floor((h.survivors - min) / width)]
+    if (bin) bin.count += h.count
+  }
+  return bins
+}

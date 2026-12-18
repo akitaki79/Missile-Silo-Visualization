@@ -80,17 +80,25 @@ export interface MapOptions {
   greyscale: boolean
 }
 
+/** A segment of a note: plain text, or a citation shown as a link to its source. */
+export type HintPart = string | { text: string; source: SourceLink }
+
+/** Where one value comes from: a source and, optionally, where in it ("Table 3"). */
+export interface Citation {
+  source: SourceLink
+  where?: string
+}
+
 export interface MissilePreset {
   id: string
   label: string
   yieldKt: number
   cepM: number
   lethalRadiusM: number
-  /** One-line note for the preset's hint (≤ 75 characters). */
-  hint?: string
-  /** Citation shown in the preset's tooltip. */
-  source: string
-  sources?: SourceLink[]
+  /** Source of each value. A lethal radius without one was computed from yield and hardness. */
+  cites: { yieldKt: Citation; cepM: Citation; lethalRadiusM?: Citation }
+  /** Optional caveat, e.g. where sources disagree; papers named in it are links. */
+  note?: HintPart[]
 }
 
 export interface BasemapDef {
