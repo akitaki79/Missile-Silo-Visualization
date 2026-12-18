@@ -1,10 +1,11 @@
 # Counterforce Strike Simulator
 
-A web tool for the Berkeley Risk & Security Lab that illustrates how missile accuracy (CEP), weapon
-effects (lethal radius), and salvo size interact against a field of hardened silos. It illustrates
+A web tool that illustrates how missile accuracy (CEP), weapon effects (lethal radius), and salvo
+size interact against a field of hardened silos. It illustrates
 uncertainty. It does **not** predict real outcomes.
 
-**Dr. Cameron Tracy, Joseph Karlan, Aakash Koneru**, Berkeley Risk & Security Lab
+By Dr. Cameron Tracy, Joseph Karlan and Aakash Koneru, affiliated with the
+[Berkeley Risk and Security Lab](https://brsl.berkeley.edu/).
 
 > **Status: Phase 2.** A volley-by-volley simulation and batch Monte Carlo, following
 > Davis & Schilling (1973) and Lawrence (2026). See the in-app **About / Methodology** dialog

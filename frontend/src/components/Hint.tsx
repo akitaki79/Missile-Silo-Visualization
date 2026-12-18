@@ -101,7 +101,8 @@ export function Hint({
         onPointerLeave={(e) => e.pointerType === 'mouse' && hover(false)}
         className="w-auto max-w-80 px-3 py-2 text-xs leading-relaxed text-balance"
       >
-        {children}
+        {/* One flow of text: the popover lays out its children as a column. */}
+        <div>{children}</div>
         {/* Points at the (i) it came from (HIG: popovers › Position popovers appropriately). */}
         <PopoverPrimitive.Arrow width={12} height={6} className="fill-popover" />
       </PopoverContent>

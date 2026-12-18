@@ -2,9 +2,11 @@ import { ArrowLeftRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Hint } from '@/components/Hint'
 import { RefLink } from '@/components/RefLink'
+import { CitedText } from '@/components/SourceLinks'
 import { UnitInput } from '@/components/UnitInput'
 import { Button } from '@/components/ui/button'
 import { lethalRadiusM } from '@/sim/lethalRadius'
+import type { HintPart } from '@/types'
 
 export type LrMode = 'direct' | 'yield'
 
@@ -18,6 +20,8 @@ interface LethalRadiusFieldProps {
   /** Starting values for yield mode: the current weapon's yield and the target's hardness. */
   defaultYieldKt: number
   defaultHardnessPsi: number
+  /** Why this target's default hardness; sources named are links. */
+  hardnessNote: HintPart[]
   /** Locked to a preset (see UnitInput). */
   locked?: string
   onUnlock?: () => void
@@ -46,6 +50,7 @@ export function LethalRadiusField({
   onChange,
   defaultYieldKt,
   defaultHardnessPsi,
+  hardnessNote,
   locked,
   onUnlock,
 }: LethalRadiusFieldProps) {
@@ -129,7 +134,12 @@ export function LethalRadiusField({
                 update(yieldKt, v)
               }}
               error={h === null ? 'Enter a positive hardness' : undefined}
-              hint="Overpressure the silo survives. Default: this target's assumed value"
+              hint={
+                <>
+                  Overpressure the silo survives. Default {defaultHardnessPsi.toLocaleString()} psi.{' '}
+                  <CitedText parts={hardnessNote} />
+                </>
+              }
             />
           </div>
           <p className="flex items-center gap-1 text-sm" aria-live="polite">
@@ -138,8 +148,8 @@ export function LethalRadiusField({
               {computed === null ? '—' : `${computed.toLocaleString()} m`}
             </span>
             <Hint label="About the computed lethal radius">
-              <RefLink cite="davisSchilling1973" /> formula. Sources differ: Lawrence uses 179 m for
-              100 kt
+              <RefLink cite="davisSchilling1973" /> formula. Sources differ:{' '}
+              <RefLink cite="lawrence2026" /> uses 179 m for 100 kt
             </Hint>
           </p>
         </>

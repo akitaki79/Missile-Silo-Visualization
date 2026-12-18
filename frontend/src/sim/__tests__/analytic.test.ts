@@ -4,7 +4,7 @@ import {
   evenSplitSurvivors,
   overallReliability,
   pKill,
-  reductionistPrediction,
+  davisSchillingPrediction,
   sskp,
   tkp,
 } from '@/sim/analytic'
@@ -148,7 +148,7 @@ describe('evenSplitSurvivors', () => {
   })
 })
 
-describe('reductionistPrediction', () => {
+describe('davisSchillingPrediction', () => {
   it('starts at S and applies an even split to the expected survivors each volley', () => {
     const p = {
       cepM: 90,
@@ -160,7 +160,7 @@ describe('reductionistPrediction', () => {
       reprogram: false,
     }
     const t = tkp(sskp(179, 90), p)
-    const pred = reductionistPrediction(p, 120)
+    const pred = davisSchillingPrediction(p, 120)
     expect(pred).toHaveLength(3)
     expect(pred[0]).toBe(120)
     expect(pred[1]).toBeCloseTo(evenSplitSurvivors(240, 120, t), 12)

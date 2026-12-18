@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { summarize } from '@/sim/batch'
-import { ci95, convergence } from '@/lib/montecarlo'
+import { ci95, convergence, histogramBins } from '@/lib/montecarlo'
 
 describe('Monte Carlo precision', () => {
   it('95% CI is mean ± 1.96 SE', () => {
@@ -41,5 +41,34 @@ describe('Monte Carlo precision', () => {
     const xs = Array.from({ length: 100_000 }, (_, i) => i % 50)
     const s = summarize(xs)
     expect([s.min, s.max]).toEqual([0, 49])
+  })
+})
+
+describe('histogramBins', () => {
+  it('fills gaps with empty bins so the axis is continuous', () => {
+    const bins = histogramBins([
+      { survivors: 3, count: 2 },
+      { survivors: 6, count: 1 },
+    ])
+    expect(bins.map((b) => [b.label, b.count])).toEqual([
+      ['3', 2],
+      ['4', 0],
+      ['5', 0],
+      ['6', 1],
+    ])
+  })
+
+  it('groups a wide range into at most maxBins bins, keeping every trial', () => {
+    const hist = Array.from({ length: 68 }, (_, i) => ({ survivors: 12 + i, count: i + 1 }))
+    const bins = histogramBins(hist, 30)
+    expect(bins.length).toBeLessThanOrEqual(30)
+    expect(bins[0]).toMatchObject({ lo: 12, hi: 14, label: '12–14' })
+    expect(bins.at(-1)!.hi).toBe(79)
+    const total = (xs: { count: number }[]) => xs.reduce((s, b) => s + b.count, 0)
+    expect(total(bins)).toBe(total(hist))
+  })
+
+  it('returns nothing for no trials', () => {
+    expect(histogramBins([])).toEqual([])
   })
 })

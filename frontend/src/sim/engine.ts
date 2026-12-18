@@ -1,7 +1,7 @@
 /**
  * Volley-by-volley Monte Carlo of a counterforce strike: the stochastic counterpart of
- * Lawrence (2026)'s standard reductionist analysis, with Davis & Schilling (1973)'s
- * reliability split and within-volley reprogramming.
+ * the Davis & Schilling (1973) analytic model as applied by Lawrence (2026), with
+ * Davis & Schilling's reliability split and within-volley reprogramming.
  *
  * Per volley:
  *   1. Targets: silos believed alive. With perfect damage assessment

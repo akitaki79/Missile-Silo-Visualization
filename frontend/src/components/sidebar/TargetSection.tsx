@@ -98,7 +98,7 @@ export function TargetSection({ sim, summaries, error }: TargetSectionProps) {
         </Select>
         {summary && (
           // Where the coordinates came from, right under the choice it describes.
-          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <Hint
               label="About this silo field"
               text={STATUS_TAG[summary.dataStatus]}
@@ -108,20 +108,23 @@ export function TargetSection({ sim, summaries, error }: TargetSectionProps) {
               {summary.siloCount.toLocaleString()} silos
               {summary.location ? ` in ${summary.location}` : ''}. {STATUS_NOTE[summary.dataStatus]}
             </Hint>
-            {summary.sources?.map((s, i, all) => (
-              <a
-                key={s.url}
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={s.label}
-                className="inline-flex h-6 items-center gap-1.5 rounded-md px-1 text-xs font-medium text-primary transition-colors hover:bg-muted hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-              >
-                <ExternalLink className="size-3.5 shrink-0" aria-hidden />
-                {all.length > 1 ? `Source ${i + 1}` : 'View source'}
-                <span className="sr-only">: {s.label} (opens in a new tab)</span>
-              </a>
-            ))}
+            {/* Right-aligned, opposite the data status. */}
+            <div className="ml-auto flex flex-wrap items-center gap-x-2">
+              {summary.sources?.map((s, i, all) => (
+                <a
+                  key={s.url}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={s.label}
+                  className="inline-flex h-6 items-center gap-1.5 rounded-md px-1 text-xs font-medium text-primary transition-colors hover:bg-muted hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                >
+                  <ExternalLink className="size-3.5 shrink-0" aria-hidden />
+                  {all.length > 1 ? `Source ${i + 1}` : 'View source'}
+                  <span className="sr-only">: {s.label} (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
           </div>
         )}
         {error && <p className="text-xs text-destructive">{error}</p>}

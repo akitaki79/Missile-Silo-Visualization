@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { IMPACT_ANIMATION_MS } from '@/config/defaults'
-import { reductionistPrediction } from '@/sim/analytic'
+import { davisSchillingPrediction } from '@/sim/analytic'
 import { initSim, isComplete, runVolley } from '@/sim/engine'
 import type { SimState, VolleyResult } from '@/sim/types'
 import type { Base, SimulatorParams } from '@/types'
@@ -154,9 +154,9 @@ export function useSimulation(
     return out
   }, [sim, shown, animatingVolley, progress])
 
-  /** Lawrence's up-front reductionist prediction for the parameters the run used. */
+  /** Up-front Davis and Schilling prediction for the parameters the run used. */
   const prediction = useMemo(
-    () => (sim ? reductionistPrediction(sim.params, sim.silos.length) : null),
+    () => (sim ? davisSchillingPrediction(sim.params, sim.silos.length) : null),
     [sim],
   )
 

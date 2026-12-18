@@ -26,7 +26,7 @@ export function resultsToCsv({ sim, volleys, prediction }: ExportInput): string 
     'surviving_silos',
     'pct_surviving',
     'expected_survivors_conditional',
-    'reductionist_prediction',
+    'davis_schilling_prediction',
   ]
   const rows = sim.volleys
     .slice(0, volleys)
@@ -69,7 +69,7 @@ export function resultsToJson({ sim, volleys, base, prediction }: ExportInput): 
         source: base.source,
       },
       params: sim.params,
-      reductionistPrediction: prediction,
+      davisSchillingPrediction: prediction,
       volleys: shown.map(({ allocation, impacts, aliveAfter: _alive, ...stats }) => ({
         ...stats,
         allocation: Object.fromEntries(
@@ -115,7 +115,7 @@ export interface BatchExportInput {
   result: BatchResult
   baseName: string
   seed: number
-  /** Up-front reductionist prediction, [S, x̄1, x̄2, …]. */
+  /** Up-front Davis and Schilling prediction, [S, x̄1, x̄2, …]. */
   prediction: number[]
   /** Scenario parameters, written as a header block so the file is self-describing. */
   scenario: Record<string, string | number | boolean>
@@ -135,7 +135,7 @@ export function batchSummaryCsv(x: BatchExportInput): string {
     'ci95_high',
     'min',
     'max',
-    'reductionist_prediction',
+    'davis_schilling_prediction',
   ])
   const rows = x.result.survivorsByVolley.map((s, i) => {
     const [lo, hi] = ci95(s)

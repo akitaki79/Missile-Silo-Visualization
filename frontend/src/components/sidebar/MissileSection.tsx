@@ -1,8 +1,7 @@
-import { Hint } from '@/components/Hint'
 import { PanelSection } from '@/components/PanelSection'
-import { PresetGrid } from '@/components/PresetGrid'
+import { PresetList } from '@/components/PresetList'
+import { PresetSourcesDialog } from '@/components/PresetSourcesDialog'
 import { LEFT_SECTIONS } from '@/components/sections'
-import { SourceLinks } from '@/components/SourceLinks'
 import { UnitInput } from '@/components/UnitInput'
 import { matchPreset, presetSetFor } from '@/config/presets'
 import type { SimulatorParamsApi } from '@/hooks/useSimulatorParams'
@@ -31,52 +30,19 @@ export function MissileSection({ sim }: { sim: SimulatorParamsApi }) {
     <PanelSection section={LEFT_SECTIONS.missile}>
       <div className="grid gap-4">
         {/* Presets first: you pick a known system, then adjust the fields it fills. */}
-        <div className="grid gap-1.5">
-          <div className="flex min-h-5 items-center gap-1">
+        <div className="grid gap-2">
+          <div className="flex min-h-6 items-center justify-between gap-2">
             <p id="presets-label" className="text-xs font-medium">
-              Presets
+              Preset
             </p>
-            <Hint label="About the presets">
-              Weapons {set.attacker} could use; silos assumed {set.hardnessPsi.toLocaleString()}{' '}
-              psi.{' '}
-              <a
-                href={set.hardnessSources[0]?.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-2"
-              >
-                Sources
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </Hint>
+            <PresetSourcesDialog set={set} country={summary?.country} />
           </div>
-          <PresetGrid
+          <PresetList
             presets={set.presets}
             selectedId={selected?.id}
             onSelect={pickPreset}
             onCustom={unlock}
           />
-          {/* The selected preset's numbers and where they come from. */}
-          {selected && (
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <Hint
-                label="About this preset"
-                text={`${selected.yieldKt.toLocaleString()} kt`}
-                side="bottom"
-                align="start"
-              >
-                {selected.hint ?? selected.source}
-              </Hint>
-              <SourceLinks sources={selected.sources ?? []} />
-            </div>
-          )}
-          {set.missing && (
-            <div className="flex">
-              <Hint label="Systems not listed" text="Not listed" side="bottom" align="start">
-                {set.missing}
-              </Hint>
-            </div>
-          )}
         </div>
         <UnitInput
           label="CEP"
@@ -96,6 +62,7 @@ export function MissileSection({ sim }: { sim: SimulatorParamsApi }) {
           onChange={(v) => actions.setInput('lethalRadiusM', v)}
           defaultYieldKt={current?.yieldKt ?? set.presets[0]?.yieldKt ?? 100}
           defaultHardnessPsi={set.hardnessPsi}
+          hardnessNote={set.hardnessNote}
           locked={locked}
           onUnlock={unlock}
         />

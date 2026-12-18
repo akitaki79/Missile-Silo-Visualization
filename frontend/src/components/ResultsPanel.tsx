@@ -156,7 +156,8 @@ function ModelTab({ sim }: { sim: SimulatorParamsApi }) {
 
         <div className="grid gap-2 rounded-lg border bg-muted/60 p-3 font-mono text-xs">
           <p className="font-sans label-muted">
-            Reductionist model, <RefLink cite="lawrence2026" />
+            <RefLink cite="davisSchilling1973">Davis and Schilling model</RefLink>, as applied by{' '}
+            <RefLink cite="lawrence2026" />
           </p>
           <p>SSKP = 1 − 0.5^((LR / CEP)²)</p>
           <p className="text-sm font-semibold text-foreground tabular-nums">
